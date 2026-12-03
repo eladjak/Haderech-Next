@@ -1,32 +1,137 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #F7F9FC;
+  /* Canonical Omanut HaKesher Brand Palette */
+  --radius: 0.75rem;
+
+  /* Core surfaces */
+  --background: #FFFAF7;
   --foreground: #1a1a2e;
-  /* HaDerekh Next - Educational platform brand colors */
-  --brand-50: #EFF6FF;
-  --brand-100: #DBEAFE;
-  --brand-200: #BFDBFE;
-  --brand-300: #60A5FA;
-  --brand-400: #3B82F6;
-  --brand-500: #2563EB;
-  --brand-600: #1D4ED8;
-  --brand-700: #1E40AF;
-  /* Deep Navy */
-  --blue-50: #EFF6FF;
-  --blue-100: #DBEAFE;
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+  --muted: #F5EDE8;
+  --muted-foreground: #5a5a6e;
+  --border: #E8DDD5;
+  --destructive: #e74c3c;
+
+  /* Primary — warm rose-coral (logo hearts) */
+  --primary: #E85D75;
+  --primary-light: #F08C9E;
+  --primary-dark: #C94A62;
+  --primary-foreground: #ffffff;
+
+  /* Secondary — deep navy (logo heart) */
+  --secondary: #1E3A5F;
+  --secondary-light: #2C5280;
+  --secondary-dark: #152B47;
+  --secondary-foreground: #ffffff;
+
+  /* Accent — warm gold */
+  --accent: #D4A853;
+  --accent-light: #E8C97D;
+  --accent-dark: #B08A3A;
+  --accent-foreground: #1a1a2e;
+
+  /* Warm rose-coral brand scale (WCAG AA: white on 500/600, 600/700 on cream) */
+  --brand-50: #FFF0F3;
+  --brand-100: #FDE2E7;
+  --brand-200: #F9C0CC;
+  --brand-300: #F08C9E;
+  --brand-400: #E85D75;
+  --brand-500: #D94560;
+  --brand-600: #B83250;
+  --brand-700: #962440;
+
+  /* Deep navy scale (aligned with secondary #1E3A5F / #152B47) */
+  --blue-50: #EFF3F8;
+  --blue-100: #DCE5F0;
   --blue-500: #1E3A5F;
   --blue-600: #152B47;
-  --blue-700: #0f1f33;
-  /* Warm Teal accent */
-  --accent-300: #5EEAD4;
-  --accent-400: #2DD4BF;
-  --accent-500: #14B8A6;
+  --blue-700: #0F1F33;
+
+  /* Warm gold accent scale */
+  --accent-300: #E8C97D;
+  --accent-400: #D4A853;
+  --accent-500: #B08A3A;
+
+  /* Theme-independent dark surface tokens (hero scrim + dark navy footer) */
+  --scrim-deep: #152B47;
+  --scrim-mid: #1a1a2e;
+  --scrim-warm: #C94A62;
+  --accent-on-dark: #E8C97D;
+  --footer-bg: #152B47;
+  --footer-fg: #FFFAF7;
+}
+
+.dark {
+  --background: #0F1729;
+  --foreground: #f5f5f5;
+  --card: #1A2540;
+  --card-foreground: #f5f5f5;
+  --muted: #1E2D4A;
+  --muted-foreground: #a0a8c0;
+  --border: rgba(255, 255, 255, 0.12);
+  --destructive: #ff6b6b;
+
+  --primary: #F08C9E;
+  --primary-light: #F5B0BD;
+  --primary-dark: #E85D75;
+  --primary-foreground: #0F1729;
+
+  --secondary: #5688C3;
+  --secondary-light: #7BA3D0;
+  --secondary-dark: #2C5280;
+  --secondary-foreground: #0F1729;
+
+  --accent: #E8C97D;
+  --accent-light: #F0D89A;
+  --accent-dark: #B08A3A;
+  --accent-foreground: #0F1729;
+
+  --brand-50: #2A1922;
+  --brand-100: #3D1F2D;
+  --brand-200: #5E283D;
+  --brand-300: #F08C9E;
+  --brand-400: #E85D75;
+  --brand-500: #D94560;
+  --brand-600: #F08C9E;
+  --brand-700: #F5B0BD;
+
+  --blue-50: #162238;
+  --blue-100: #1E2F4D;
+  --blue-500: #7BA3D0;
+  --blue-600: #5688C3;
+  --blue-700: #2C5280;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-on-dark: var(--accent-on-dark);
+  --color-accent-foreground: var(--accent-foreground);
+
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
   --color-brand-200: var(--brand-200);
@@ -35,37 +140,46 @@
   --color-brand-500: var(--brand-500);
   --color-brand-600: var(--brand-600);
   --color-brand-700: var(--brand-700);
+
   --color-blue-50: var(--blue-50);
   --color-blue-100: var(--blue-100);
   --color-blue-500: var(--blue-500);
   --color-blue-600: var(--blue-600);
   --color-blue-700: var(--blue-700);
+
   --color-accent-300: var(--accent-300);
   --color-accent-400: var(--accent-400);
   --color-accent-500: var(--accent-500);
-  --font-sans: var(--font-heebo);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f1523;
-    --foreground: #ededed;
-    --brand-50: #1e2a3d;
-    --brand-100: #1e3a5f;
-    --blue-50: #1a2535;
-    --blue-100: #1e2d42;
-  }
+  --font-sans: var(--font-heebo), system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-heebo), Arial, Helvetica, sans-serif;
+  font-family: var(--font-heebo), system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Accessible focus ring */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Accessible focus ring using canonical brand primary */
 :focus-visible {
-  outline: 3px solid #2563EB;
+  outline: 3px solid var(--primary);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -88,6 +202,26 @@ html {
   :focus-visible {
     outline-color: Highlight;
   }
+}
+
+::selection {
+  background-color: var(--primary-light);
+  color: var(--foreground);
+}
+
+.dark ::selection {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* Warm directional hero scrim (RTL-mirrored 255deg, theme-independent stops) */
+.hero-scrim {
+  background-image: linear-gradient(
+    255deg,
+    color-mix(in srgb, var(--scrim-deep) 88%, transparent) 0%,
+    color-mix(in srgb, var(--scrim-mid) 74%, transparent) 48%,
+    color-mix(in srgb, var(--scrim-warm) 58%, transparent) 100%
+  );
 }
 
 /* Animated gradient for hero */
@@ -114,9 +248,7 @@ html {
 /* Card hover lift.
    Only `transform` is transitioned. box-shadow and border-color are paint
    properties: transitioning them repaints every card in a grid on every frame
-   of the lift. The shadow still appears on hover — it just arrives with the
-   gesture instead of being tweened. It stays on the element itself (not a
-   pseudo-layer) so an `overflow-hidden` card cannot clip it. */
+   of the lift. */
 .card-hover {
   transition: transform 0.18s ease;
 }
@@ -124,32 +256,19 @@ html {
 @media (hover: hover) {
   .card-hover:hover {
     transform: translateY(-3px) scale(1.005);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(37, 99, 235, 0.06);
+    box-shadow: 0 12px 40px rgba(26, 26, 46, 0.08), 0 4px 12px rgba(232, 93, 117, 0.10);
   }
 }
-/* Keyboard parity — outside the hover query so it always applies.
-   `:has(:focus-visible)` rather than `:focus-within`: the latter also matches a
-   descendant focused by a TAP, which latches the lift on touch devices — the
-   very thing the hover media query above prevents.
-   The `a:focus-visible` rule covers the inverse nesting used on the dashboard,
-   where a focusable <Link> WRAPS the card and so is an ancestor, not a
-   descendant, of .card-hover. */
+/* Keyboard parity — outside the hover query so it always applies. */
 .card-hover:focus-visible,
 .card-hover:has(:focus-visible),
 a:focus-visible .card-hover,
 button:focus-visible .card-hover {
   transform: translateY(-3px) scale(1.005);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 12px 40px rgba(26, 26, 46, 0.08), 0 4px 12px rgba(232, 93, 117, 0.10);
 }
 
-/* Nav underline — grows from its centre with scaleX.
-   The previous implementation tweened `width` (0 -> 60%) and `left`, both
-   layout properties, re-laying-out the pseudo-element every frame.
-   NOTE: an earlier attempt used `inset-inline-start: 50%` + `translateX(-50%)`.
-   That is wrong in RTL: the logical start resolves to `right: 50%` while the
-   translate still moves physically left, so the bar landed off-centre and
-   spilled toward the neighbouring link. Offsetting by 20% with a 60% inline
-   size needs no translate at all and is correct in both directions. */
+/* Nav underline — grows from its centre with scaleX (RTL-safe). */
 .nav-underline::after {
   content: "";
   position: absolute;
@@ -158,7 +277,7 @@ button:focus-visible .card-hover {
   inline-size: 60%;
   block-size: 2px;
   border-radius: 9999px;
-  background-color: var(--color-brand-500, #2563eb);
+  background-color: var(--primary);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 150ms ease-out;
@@ -167,7 +286,6 @@ button:focus-visible .card-hover {
 @media (hover: hover) {
   .nav-underline:hover::after { transform: scaleX(1); }
 }
-/* Keyboard parity, plus a persistent underline for the current page. */
 .nav-underline:focus-visible::after,
 .nav-underline[aria-current="page"]::after { transform: scaleX(1); }
 
@@ -179,7 +297,7 @@ button:focus-visible .card-hover {
 
 /* Hero text shadow */
 .text-shadow-hero {
-  text-shadow: 0 2px 16px rgba(30, 58, 95, 0.08);
+  text-shadow: 0 2px 18px rgba(15, 23, 41, 0.35);
 }
 
 /* Gradient text utility */
@@ -189,12 +307,10 @@ button:focus-visible .card-hover {
   -webkit-text-fill-color: transparent;
 }
 
-/* Animated gradient background for hero */
+/* Warm subtle ambient hero gradient (fallback when no photo) */
 @keyframes hero-gradient {
   0% { background-position: 0% 50%; }
-  25% { background-position: 50% 100%; }
   50% { background-position: 100% 50%; }
-  75% { background-position: 50% 0%; }
   100% { background-position: 0% 50%; }
 }
 
@@ -202,13 +318,12 @@ button:focus-visible .card-hover {
   background: linear-gradient(
     135deg,
     var(--background) 0%,
-    var(--brand-50) 25%,
-    var(--background) 50%,
-    var(--blue-50) 75%,
-    var(--background) 100%
+    var(--brand-50) 30%,
+    var(--background) 60%,
+    var(--muted) 100%
   );
-  background-size: 400% 400%;
-  animation: hero-gradient 15s ease infinite;
+  background-size: 300% 300%;
+  animation: hero-gradient 18s ease infinite;
 }
 
 /* Shimmer effect for highlighted card */
@@ -228,7 +343,7 @@ button:focus-visible .card-hover {
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.14) 50%,
     transparent 60%
   );
   animation: shimmer 3s ease-in-out infinite;
@@ -253,11 +368,6 @@ button:focus-visible .card-hover {
   transition: opacity 0.18s ease;
   pointer-events: none;
 }
-/* L8: this used to be :hover-only, so a keyboard user tabbing to the same
-   card's Link/button descendant never saw the affordance mouse users get.
-   `:has(:focus-visible)` covers the courses-page row where the Link is an
-   absolute-positioned DESCENDANT; the `a`/`button` ancestor selectors cover
-   card-hover's inverse-nesting cases elsewhere. */
 .gradient-border-hover:hover::before,
 .gradient-border-hover:focus-visible::before,
 .gradient-border-hover:has(:focus-visible)::before,
@@ -292,8 +402,6 @@ button:focus-visible .gradient-border-hover::before {
 .stat-divider::after {
   content: "";
   position: absolute;
-  /* L12: logical, not physical — this divider sits between adjacent stat
-     blocks in a row; a physical `left` would land on the wrong edge in RTL. */
   inset-inline-start: 0;
   top: 25%;
   height: 50%;
@@ -301,10 +409,7 @@ button:focus-visible .gradient-border-hover::before {
   background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.3), transparent);
 }
 
-/* ─── wow-ui-standard: bidirectional scroll-reveal (principle 3) ──────────────
-   Base render ships VISIBLE (no-JS / crawler safe). The .wow-reveal class is
-   added at runtime by <ScrollReveal> only when motion is allowed. Motion diet:
-   transform + opacity only. */
+/* ─── wow-ui-standard: bidirectional scroll-reveal (principle 3) ────────────── */
 .wow-reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -321,11 +426,7 @@ button:focus-visible .gradient-border-hover::before {
   transform: translateY(-16px);
 }
 
-/* ─── reduced-motion belt (triple-belt CSS layer) ────────────────────────────
-   Kills every duration/delay AND restores the final visible state of the new
-   reveal wrappers AND every pre-existing infinite decorative animation (float,
-   gradients, shimmer) which previously had no reduced-motion protection.
-   Placed at the END of the stylesheet so it wins the cascade. */
+/* ─── reduced-motion belt (triple-belt CSS layer) ──────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -341,7 +442,6 @@ button:focus-visible .gradient-border-hover::before {
     transition-delay: 0s !important;
   }
 
-  /* Scroll-reveal wrappers always land at their final visible state. */
   .wow-reveal,
   .wow-reveal.in,
   .wow-reveal.out-up {
@@ -349,10 +449,6 @@ button:focus-visible .gradient-border-hover::before {
     transform: none !important;
   }
 
-  /* Zeroing the duration is NOT enough: a hover/focus rule of equal specificity
-     still APPLIES its transform, it just snaps there instantly. These reset the
-     transforms themselves so reduced-motion users get no movement at all.
-     The box-shadow affordance is deliberately kept — only motion is removed. */
   .card-hover,
   .card-hover:hover,
   .card-hover:focus-visible,
@@ -367,24 +463,10 @@ button:focus-visible .gradient-border-hover::before {
     --tw-scale-z: 1 !important;
   }
 
-  /* Tailwind v4 compiles `scale-*` / `translate-*` to the INDIVIDUAL `scale`
-     and `translate` properties, which `transform: none` cannot cancel — so a
-     `group-hover:scale-105` image still snapped to 105% with reduce-motion on.
-     Scoped to hover/focus state so STATIC utilities keep working: `scale-0` is
-     used to hide the video-player thumb (video-player.tsx:523) and a dashboard
-     element (student/dashboard/page.tsx:727), and blanking those would reveal
-     them at full size. */
   .group:hover img,
   .group:hover svg,
   .group:has(:focus-visible) img,
   .group:has(:focus-visible) svg {
-    /* Reset Tailwind's OWN custom properties rather than the `scale` /
-       `translate` properties directly. Tailwind v4 compiles `scale-105` to
-       `scale: var(--tw-scale-x) var(--tw-scale-y)` — an individual property
-       that `transform: none` cannot cancel — and lightningcss MERGES a
-       `transform`+`scale`+`translate` triple down to a single `transform`
-       declaration during minification, silently dropping the reset. Setting
-       the variables survives minification and beats the utility either way. */
     transform: none !important;
     --tw-translate-x: 0 !important;
     --tw-translate-y: 0 !important;
@@ -393,7 +475,6 @@ button:focus-visible .gradient-border-hover::before {
     --tw-scale-z: 1 !important;
   }
 
-  /* Silence the ambient/decorative loops (they added no information). */
   .animate-gradient,
   .animate-hero-gradient,
   .animate-float,

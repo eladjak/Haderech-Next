@@ -73,8 +73,8 @@ export function WeeklyGoal() {
             />
             <defs>
               <linearGradient id="weeklyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="var(--color-brand-400, #60a5fa)" />
-                <stop offset="100%" stopColor="var(--color-brand-600, #2563eb)" />
+                <stop offset="0%" stopColor="var(--color-brand-400, #E85D75)" />
+                <stop offset="100%" stopColor="var(--color-brand-600, #B83250)" />
               </linearGradient>
             </defs>
           </svg>

@@ -28,7 +28,10 @@ const EXPECTED_CURRICULUM_VERSION = "haderech-current";
 const EXPECTED_COURSE_KEY = "haderech-main";
 const EXPECTED_CANONICAL_COUNT = 77;
 const EXPECTED_MAPPED_COUNT = 75;
-const EXPECTED_EXCLUDED_COUNT = 2;
+const EXPECTED_APPROVED_PENDING_COUNT = 1;
+const EXPECTED_EXCLUDED_COUNT = 1;
+const EXPECTED_GENERATED_COUNT =
+  EXPECTED_MAPPED_COUNT + EXPECTED_APPROVED_PENDING_COUNT;
 const SAFETY_CONTENT_KEY = "oh.course.safety.disclosure-and-agency";
 const HASH_PREFIX = "sha256:";
 const PAUSE_ANNOTATION = "[הפסקה]";
@@ -146,8 +149,13 @@ function validateManifestShape(manifest) {
   if (manifest.counts?.lmsMappedCurrent !== EXPECTED_MAPPED_COUNT) {
     fail(`Manifest counts.lmsMappedCurrent must be ${EXPECTED_MAPPED_COUNT}`);
   }
-  if (manifest.counts?.lmsExcludedCurrentPending !== EXPECTED_EXCLUDED_COUNT) {
-    fail(`Manifest counts.lmsExcludedCurrentPending must be ${EXPECTED_EXCLUDED_COUNT}`);
+  if (manifest.counts?.lmsApprovedPendingSync !== EXPECTED_APPROVED_PENDING_COUNT) {
+    fail(
+      `Manifest counts.lmsApprovedPendingSync must be ${EXPECTED_APPROVED_PENDING_COUNT}`,
+    );
+  }
+  if (manifest.counts?.lmsExcludedCurrent !== EXPECTED_EXCLUDED_COUNT) {
+    fail(`Manifest counts.lmsExcludedCurrent must be ${EXPECTED_EXCLUDED_COUNT}`);
   }
   if (manifest.lmsEvidence?.mappingCount !== EXPECTED_MAPPED_COUNT) {
     fail(`Manifest lmsEvidence.mappingCount must be ${EXPECTED_MAPPED_COUNT}`);
@@ -202,6 +210,7 @@ function validateAndLoadSources(courseRepo, manifest) {
   const seenReviewIds = new Set();
   const seenIndexes = new Map();
   const mapped = [];
+  const optionalPending = [];
   const excluded = [];
 
   for (const item of manifest.items) {
@@ -254,7 +263,20 @@ function validateAndLoadSources(courseRepo, manifest) {
         fail(`Duplicate lmsScriptIndex ${index}: ${seenIndexes.get(index)} + ${contentKey}`);
       }
       seenIndexes.set(index, contentKey);
-      mapped.push({ item, index, sourcePath, bytes });
+      mapped.push({ item, index, sourcePath, bytes, optional: false });
+    } else if (placement?.disposition === "approved-pending-lms-sync") {
+      if (placement.decisionStatus !== "approved") {
+        fail(`Approved-pending LMS item must have decisionStatus 'approved': ${contentKey}`);
+      }
+      const index = placement.lmsScriptIndex;
+      if (typeof index !== "string" || !/^\d+\.\d+\.\d+$/.test(index)) {
+        fail(`Approved-pending LMS item has invalid lmsScriptIndex: ${contentKey}`);
+      }
+      if (seenIndexes.has(index)) {
+        fail(`Duplicate lmsScriptIndex ${index}: ${seenIndexes.get(index)} + ${contentKey}`);
+      }
+      seenIndexes.set(index, contentKey);
+      optionalPending.push({ item, index, sourcePath, bytes, optional: true });
     } else if (placement?.disposition === "excluded-current") {
       if (placement.decisionStatus !== "pending") {
         fail(`Excluded LMS item must remain pending: ${contentKey}`);
@@ -272,11 +294,16 @@ function validateAndLoadSources(courseRepo, manifest) {
   if (mapped.length !== EXPECTED_MAPPED_COUNT) {
     fail(`Mapped-current count drift: expected ${EXPECTED_MAPPED_COUNT}, got ${mapped.length}`);
   }
+  if (optionalPending.length !== EXPECTED_APPROVED_PENDING_COUNT) {
+    fail(
+      `Approved-pending count drift: expected ${EXPECTED_APPROVED_PENDING_COUNT}, got ${optionalPending.length}`,
+    );
+  }
   if (excluded.length !== EXPECTED_EXCLUDED_COUNT) {
     fail(`Excluded-current count drift: expected ${EXPECTED_EXCLUDED_COUNT}, got ${excluded.length}`);
   }
 
-  return { mapped, excluded };
+  return { mapped: [...mapped, ...optionalPending], optionalCount: optionalPending.length, excluded };
 }
 
 /** Remove only the canonical teleprompter wrapper and standalone pause cues. */
@@ -364,18 +391,16 @@ function compareScriptIndex(left, right) {
 
 function renderOutput(manifest, mapped, excluded) {
   const entries = mapped
-    .map(({ item, index, sourcePath, bytes }) => {
+    .map(({ item, index, sourcePath, bytes, optional }) => {
       const content = transformTeleprompter(bytes, sourcePath);
       const words = content.split(/\s+/).filter(Boolean).length;
-      return { contentKey: item.contentKey, index, sourcePath, content, words };
+      return { contentKey: item.contentKey, index, sourcePath, content, words, optional };
     })
     .sort((a, b) => compareScriptIndex(a.index, b.index));
 
   const totalWords = entries.reduce((sum, entry) => sum + entry.words, 0);
-  const excludedKeys = excluded
-    .map(({ item }) => item.contentKey)
-    .sort()
-    .join(", ");
+  const progressCount = entries.filter((entry) => !entry.optional).length;
+  const optionalCount = entries.length - progressCount;
   const banner = `/**
  * lessonContentData.ts — GENERATED FILE, do not edit by hand.
  *
@@ -383,8 +408,8 @@ function renderOutput(manifest, mapped, excluded) {
  * Curriculum: ${manifest.curriculumVersion} / ${manifest.courseKey}
  * Source aggregate: ${manifest.sourceAggregateHash}
  *
- * ${entries.length} mapped-current lessons, ~${totalWords.toLocaleString("en-US")} words.
- * ${excluded.length} excluded-current items intentionally omitted: ${excludedKeys}.
+ * ${entries.length} mapped content items: ${progressCount} progress-bearing lessons and ${optionalCount === 1 ? "one optional practice" : `${optionalCount} optional practices`} (~${totalWords.toLocaleString("en-US")} words).
+ * The global safety preface remains intentionally outside numbered lesson placement.
  * Keyed by placements.lms.lmsScriptIndex from the canonical manifest.
  */
 
@@ -393,7 +418,10 @@ export const LESSON_CONTENT: Record<string, string> = {
 
   let body = "";
   for (const entry of entries) {
-    body += `  // ${entry.index} | ${entry.contentKey} | ${entry.sourcePath} (${entry.words} words)\n`;
+    const wordNote = entry.optional
+      ? `(optional practice; ${entry.words} words)`
+      : `(${entry.words} words)`;
+    body += `  // ${entry.index} | ${entry.contentKey} | ${entry.sourcePath} ${wordNote}\n`;
     body += `  ${JSON.stringify(entry.index)}: ${JSON.stringify(entry.content)},\n\n`;
   }
 
@@ -555,7 +583,7 @@ function runSelfTest(courseRepo) {
     base.safetyOutput,
     "canonical safety generation must be deterministic",
   );
-  assert.equal(regenerated.entries.length, EXPECTED_MAPPED_COUNT);
+  assert.equal(regenerated.entries.length, EXPECTED_GENERATED_COUNT);
   assert.equal(regenerated.excluded.length, EXPECTED_EXCLUDED_COUNT);
   assert.doesNotMatch(regenerated.output, /\[הפסקה\]/);
   assert.doesNotMatch(

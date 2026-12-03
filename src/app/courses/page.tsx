@@ -49,28 +49,24 @@ export default function CoursesPage() {
   }, [courses, searchQuery, selectedCategory, selectedLevel]);
 
   return (
-    <div className="min-h-dvh bg-[var(--background)] dark:bg-zinc-950">
+    <div className="min-h-dvh bg-background">
       <Header />
 
       {/* Hero Section */}
-      <section aria-labelledby="courses-heading" className="relative overflow-hidden border-b border-brand-100/20 bg-gradient-to-b from-brand-50/40 via-[var(--background)] to-[var(--background)] dark:border-zinc-800 dark:from-blue-50/5">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -top-12 right-1/4 h-64 w-64 rounded-full bg-brand-100/30 blur-3xl dark:bg-brand-100/10" />
-          <div className="absolute top-8 left-1/3 h-48 w-48 rounded-full bg-blue-50/20 blur-3xl dark:bg-blue-100/5" />
-        </div>
+      <section aria-labelledby="courses-heading" className="relative overflow-hidden border-b border-border bg-gradient-to-b from-brand-50/70 via-background to-background dark:from-brand-50/30">
         <ScrollReveal className="container relative mx-auto px-4 pb-10 pt-16 text-center md:pt-20">
-          <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
-            למידה שמשנה חיים
+          <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-primary">
+            למידה בקצב שלך
           </span>
-          <h1 id="courses-heading" className="mb-3 text-3xl font-black text-blue-500 dark:text-white md:text-4xl lg:text-5xl">
+          <h1 id="courses-heading" className="mb-3 text-3xl font-black text-secondary dark:text-white md:text-4xl lg:text-5xl">
             הקורסים שלנו
           </h1>
-          <p className="mx-auto max-w-lg text-blue-500/75 dark:text-zinc-400">
-            קורסים מקצועיים בתחום התקשורת הזוגית והאישית - לומדים, מתאמנים, ומשנים
+          <p className="mx-auto max-w-lg text-muted-foreground">
+            תוכניות למידה ותרגול בתקשורת, היכרות ובחירה בקשר — לומדים, מתרגלים ובוחרים בבהירות
           </p>
           {filteredCourses !== undefined && filteredCourses.length > 0 && (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-200/50 bg-white/80 px-4 py-1.5 text-sm font-medium text-blue-500/75 shadow-sm dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-400">
-              <svg className="h-4 w-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium text-secondary shadow-sm dark:text-foreground">
+              <svg className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
               </svg>
               <span className="[font-variant-numeric:tabular-nums]">
@@ -87,7 +83,7 @@ export default function CoursesPage() {
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="relative max-w-md flex-1">
             <svg
-              className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -106,10 +102,10 @@ export default function CoursesPage() {
             <input
               id="course-search"
               type="search"
-              placeholder="חפש קורס..."
+              placeholder="חפשו קורס לפי נושא או שם..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-11 w-full rounded-xl border border-zinc-200 bg-white pr-10 pl-4 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-brand-700 dark:focus:ring-blue-500/30"
+              className="h-11 w-full rounded-full border border-border bg-card ps-11 pe-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               aria-label="חיפוש קורסים"
             />
           </div>
@@ -123,10 +119,10 @@ export default function CoursesPage() {
               type="button"
               onClick={() => { setSelectedCategory("all"); setSelectedLevel("all"); }}
               aria-pressed={selectedCategory === "all" && selectedLevel === "all"}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
+              className={`min-h-[44px] rounded-full px-5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
                 selectedCategory === "all" && selectedLevel === "all"
-                  ? "bg-brand-500 text-white shadow-sm shadow-brand-500/20"
-                  : "border border-brand-100/50 bg-white text-blue-500/75 hover:border-brand-200 hover:bg-brand-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600"
+                  ? "bg-brand-500 text-white shadow-sm shadow-primary/20"
+                  : "border border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-muted"
               }`}
             >
               הכל
@@ -139,10 +135,10 @@ export default function CoursesPage() {
                 type="button"
                 onClick={() => setSelectedCategory(selectedCategory === cat ? "all" : cat)}
                 aria-pressed={selectedCategory === cat}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
+                className={`min-h-[44px] rounded-full px-5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
                   selectedCategory === cat
-                    ? "bg-brand-500 text-white shadow-sm shadow-brand-500/20"
-                    : "border border-brand-100/50 bg-white text-blue-500/75 hover:border-brand-200 hover:bg-brand-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600"
+                    ? "bg-brand-500 text-white shadow-sm shadow-primary/20"
+                    : "border border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-muted"
                 }`}
               >
                 {cat}
@@ -151,7 +147,7 @@ export default function CoursesPage() {
 
             {/* Divider */}
             {categories.length > 0 && (
-              <div aria-hidden="true" className="mx-1 hidden h-9 w-px self-center bg-brand-100/40 md:block dark:bg-zinc-700" />
+              <div aria-hidden="true" className="mx-1 hidden h-9 w-px self-center bg-border md:block" />
             )}
 
             {/* Level pills */}
@@ -161,10 +157,10 @@ export default function CoursesPage() {
                 type="button"
                 onClick={() => setSelectedLevel(selectedLevel === key ? "all" : key)}
                 aria-pressed={selectedLevel === key}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
+                className={`min-h-[44px] rounded-full px-5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
                   selectedLevel === key
-                    ? "bg-blue-500 text-white shadow-sm shadow-blue-500/20"
-                    : "border border-brand-100/50 bg-white text-blue-500/75 hover:border-blue-100 hover:bg-blue-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600"
+                    ? "bg-secondary text-secondary-foreground shadow-sm"
+                    : "border border-border bg-card text-foreground/80 hover:border-secondary/40 hover:bg-muted"
                 }`}
               >
                 {label}
@@ -175,7 +171,7 @@ export default function CoursesPage() {
 
         {/* Filtered result count */}
         {filteredCourses !== undefined && filteredCourses.length > 0 && (searchQuery || selectedCategory !== "all" || selectedLevel !== "all") && (
-          <p className="mb-4 text-sm text-blue-500/75 dark:text-zinc-500" role="status" aria-live="polite">
+          <p className="mb-4 text-sm text-muted-foreground" role="status" aria-live="polite">
             {filteredCourses.length} תוצאות
           </p>
         )}
@@ -188,7 +184,7 @@ export default function CoursesPage() {
               <div
                 key={i}
                 aria-hidden="true"
-                className="h-80 animate-pulse rounded-2xl bg-zinc-100 dark:bg-zinc-800"
+                className="h-80 animate-pulse rounded-2xl bg-muted"
               />
             ))}
           </div>
@@ -196,11 +192,11 @@ export default function CoursesPage() {
 
         {/* Empty state */}
         {filteredCourses !== undefined && filteredCourses.length === 0 && (
-          <div className="rounded-2xl bg-zinc-50 p-12 text-center dark:bg-zinc-900" role="status" aria-live="polite">
+          <div className="rounded-2xl border border-border bg-muted/50 p-12 text-center" role="status" aria-live="polite">
             {searchQuery ? (
               <>
                 <svg
-                  className="mx-auto mb-3 h-10 w-10 text-zinc-300 dark:text-zinc-600"
+                  className="mx-auto mb-3 h-10 w-10 text-muted-foreground"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -213,11 +209,11 @@ export default function CoursesPage() {
                     d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
                   />
                 </svg>
-                <p className="mb-2 text-lg font-medium text-zinc-700 dark:text-zinc-300">
+                <p className="mb-2 text-lg font-medium text-foreground">
                   לא נמצאו תוצאות
                 </p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  נסה מילות חיפוש אחרות
+                <p className="text-sm text-muted-foreground">
+                  נסו מילות חיפוש אחרות
                 </p>
               </>
             ) : (
@@ -230,8 +226,8 @@ export default function CoursesPage() {
                   sizes="(max-width: 640px) 100vw, 420px"
                   className="mx-auto mb-5 w-full max-w-[420px] rounded-2xl"
                 />
-                <p className="text-lg text-zinc-600 dark:text-zinc-400">
-                  עדיין אין קורסים זמינים. חזור בקרוב!
+                <p className="text-lg text-muted-foreground">
+                  עדיין אין קורסים זמינים. חזרו בקרוב!
                 </p>
               </>
             )}

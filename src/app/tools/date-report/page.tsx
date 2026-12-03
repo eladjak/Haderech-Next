@@ -151,7 +151,7 @@ export default function DateReflectionPage() {
             </p>
           </header>
 
-          <aside className="mb-8 rounded-2xl border border-teal-300 bg-teal-50 p-5 text-sm leading-relaxed text-teal-950 dark:border-teal-700 dark:bg-teal-950/30 dark:text-teal-100" aria-label="פרטיות ושימוש בטוח">
+          <aside className="mb-8 rounded-2xl border border-brand-200 bg-brand-50 p-5 text-sm leading-relaxed text-foreground dark:border-brand-700/50 dark:bg-brand-50/40" aria-label="פרטיות ושימוש בטוח">
             <h2 className="mb-2 font-semibold">התשובות נשארות בלשונית הזו</h2>
             <p>
               הכלי אינו שולח או שומר את התשובות. רענון או סגירת הלשונית ימחקו
@@ -172,7 +172,7 @@ export default function DateReflectionPage() {
                     index === step
                       ? "border-brand-500 bg-brand-50 text-brand-800 dark:border-brand-400 dark:bg-brand-950/40 dark:text-brand-200"
                       : index < step
-                        ? "border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-700 dark:bg-teal-950/30 dark:text-teal-200"
+                        ? "border-brand-300 bg-brand-50 text-brand-700 dark:border-primary/40 dark:bg-brand-50/40 dark:text-primary"
                         : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
                   }`}
                   aria-current={index === step ? "step" : undefined}
@@ -332,8 +332,8 @@ export default function DateReflectionPage() {
                           }
                           className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${
                             selected
-                              ? "border-teal-700 bg-teal-700 text-white dark:border-teal-300 dark:bg-teal-300 dark:text-zinc-950"
-                              : "border-zinc-300 bg-white text-zinc-700 hover:border-teal-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                              ? "border-brand-500 bg-brand-500 text-white"
+                              : "border-border bg-card text-foreground hover:border-primary"
                           }`}
                         >
                           {option.label}
@@ -464,17 +464,17 @@ export default function DateReflectionPage() {
                 </div>
 
                 {draft.direction && (
-                  <div className="rounded-2xl border border-teal-300 bg-teal-50 p-5 dark:border-teal-700 dark:bg-teal-950/30">
-                    <h3 className="mb-3 text-lg font-semibold text-teal-950 dark:text-teal-100">
+                  <div className="rounded-2xl border border-brand-200 bg-brand-50 p-5 dark:border-brand-700/50 dark:bg-brand-50/40">
+                    <h3 className="mb-3 text-lg font-semibold text-secondary dark:text-white">
                       הסיכום הפרטי שלי
                     </h3>
-                    <pre className="whitespace-pre-wrap font-sans text-sm leading-7 text-teal-950 dark:text-teal-100">
+                    <pre className="whitespace-pre-wrap font-sans text-sm leading-7 text-foreground">
                       {summary}
                     </pre>
                     <button
                       type="button"
                       onClick={copySummary}
-                      className="mt-5 min-h-11 rounded-xl bg-teal-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-900 dark:bg-teal-300 dark:text-teal-950 dark:hover:bg-teal-200"
+                      className="mt-5 min-h-11 rounded-full bg-brand-500 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-600"
                     >
                       העתקת הסיכום
                     </button>

@@ -29,31 +29,22 @@ export default function Home() {
       <Header />
 
       <main id="main-content" tabIndex={-1}>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden animate-hero-gradient" role="region" aria-labelledby="hero-heading">
-        {/* Hero background image */}
+      {/* Hero Section — Canonical Omanut HaKesher full-bleed hero with RTL directional scrim */}
+      <section className="relative overflow-hidden bg-[var(--scrim-deep)] py-20 md:py-28 lg:py-32" role="region" aria-labelledby="hero-heading">
+        {/* Full-bleed Hero background image + warm directional scrim */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <Image
             src="/images/hero.jpg"
             alt=""
             fill
             sizes="100vw"
-            className="object-cover opacity-12 dark:opacity-8"
+            className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--background)]/70 to-[var(--background)]" />
-        </div>
-        {/* Background decoration */}
-        <div
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div className="animate-float-slow absolute -top-24 right-1/4 h-96 w-96 rounded-full bg-brand-100/40 blur-3xl dark:bg-brand-100/15" />
-          <div className="animate-float absolute top-20 left-1/4 h-72 w-72 rounded-full bg-blue-50/30 blur-3xl dark:bg-blue-100/10" />
-          <div className="animate-float-slow absolute -bottom-12 right-1/3 h-64 w-64 rounded-full bg-accent-300/20 blur-3xl dark:bg-accent-400/8" />
+          <div className="hero-scrim absolute inset-0" />
         </div>
 
-        <div className="container relative mx-auto px-4 pb-20 pt-24 text-center md:pb-28 md:pt-32">
+        <div className="container relative z-10 mx-auto px-4 text-center">
           <motion.div
             className="mx-auto max-w-3xl"
             initial="hidden"
@@ -62,8 +53,8 @@ export default function Home() {
           >
             {/* Badge */}
             <motion.div variants={fadeIn}>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-600 dark:border-brand-200/30 dark:bg-brand-50/50 dark:text-brand-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" aria-hidden="true" />
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-on-dark)]" aria-hidden="true" />
                 12 שבועות • 75 שיעורים • 8 מסמכי תרגול
               </div>
             </motion.div>
@@ -71,18 +62,18 @@ export default function Home() {
             <motion.h1
               id="hero-heading"
               variants={fadeIn}
-              className="text-shadow-hero mb-6 text-4xl font-black leading-[1.15] tracking-tight text-blue-500 dark:text-white md:text-5xl lg:text-6xl xl:text-7xl"
+              className="text-shadow-hero mb-6 text-4xl font-black leading-[1.15] tracking-tight text-white md:text-5xl lg:text-6xl xl:text-7xl"
             >
               הדרך שלך
               <br />
-              <span className="gradient-text bg-gradient-to-l from-brand-500 via-brand-400 to-accent-400">
-                לזוגיות שאתה ראוי לה
+              <span className="text-[var(--accent-on-dark)]">
+                לזוגיות שמתאימה לך
               </span>
             </motion.h1>
 
             <motion.p
               variants={fadeIn}
-              className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-blue-500/75 dark:text-zinc-400"
+              className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl"
             >
               תוכנית &quot;הדרך&quot; של אומנות הקשר היא מסלול למידה ותרגול בן
               12 שבועות. היא כוללת שיעורים, מסמכי תרגול וכלי AI אוטומטיים
@@ -93,35 +84,29 @@ export default function Home() {
               variants={fadeIn}
               className="flex flex-col items-center justify-center gap-4 sm:flex-row"
             >
-              <motion.div
-                animate={{ boxShadow: ["0 0 0 0 rgba(232,121,73,0.4)", "0 0 0 12px rgba(232,121,73,0)", "0 0 0 0 rgba(232,121,73,0)"] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                className="rounded-xl"
+              <Link
+                href="/courses"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand-500 px-9 py-3 text-base font-semibold text-white shadow-lg shadow-black/20 transition-all hover:bg-brand-600 active:scale-[0.97]"
               >
-                <Link
-                  href="/courses"
-                  className="inline-flex h-12 items-center justify-center rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-8 text-base font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:shadow-xl hover:shadow-brand-500/30 hover:brightness-110 active:scale-[0.97]"
+                התחילו את המסע
+                <svg
+                  className="ms-2 h-4 w-4 scale-x-[-1]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
                 >
-                  התחילו את המסע
-                  <svg
-                    className="mr-2 h-4 w-4 rotate-180"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-                    />
-                  </svg>
-                </Link>
-              </motion.div>
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                  />
+                </svg>
+              </Link>
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-blue-500/20 bg-white px-8 text-base font-semibold text-blue-500 shadow-sm transition-all hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600 active:scale-[0.97] dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:border-brand-200/30 dark:hover:bg-brand-50/20"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/40 bg-white/10 px-9 py-3 text-base font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 active:scale-[0.97]"
               >
                 בדקו זמינות
               </Link>
@@ -132,20 +117,20 @@ export default function Home() {
               variants={fadeIn}
               className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
             >
-              <span className="flex items-center gap-1.5 text-sm text-blue-500/75 dark:text-zinc-400">
-                <svg className="h-4 w-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <span className="flex items-center gap-1.5 text-sm text-white/85">
+                <svg className="h-4 w-4 text-[var(--accent-on-dark)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                 </svg>
                 12 שבועות
               </span>
-              <span className="flex items-center gap-1.5 text-sm text-blue-500/75 dark:text-zinc-400">
-                <svg className="h-4 w-4 text-accent-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <span className="flex items-center gap-1.5 text-sm text-white/85">
+                <svg className="h-4 w-4 text-[var(--accent-on-dark)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
                 </svg>
                 75 שיעורים
               </span>
-              <span className="flex items-center gap-1.5 text-sm text-blue-500/75 dark:text-zinc-400">
-                <svg className="h-4 w-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <span className="flex items-center gap-1.5 text-sm text-white/85">
+                <svg className="h-4 w-4 text-[var(--accent-on-dark)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
                 </svg>
                 8 מסמכי תרגול
@@ -154,7 +139,7 @@ export default function Home() {
 
             <motion.p
               variants={fadeIn}
-              className="mt-4 text-sm text-blue-500/75 dark:text-zinc-400"
+              className="mt-4 text-sm text-white/75"
             >
               הרכישה והגישה לתוכן בתשלום אינן פתוחות כרגע; פתיחת חשבון לבדה
               אינה מקנה הרשאה לקורס.
@@ -164,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* Platform Stats Counter Bar */}
-      <section className="relative overflow-hidden bg-gradient-to-l from-blue-500 via-blue-600 to-brand-500 py-12" role="region" aria-label="סטטיסטיקות הפלטפורמה">
+      <section className="relative overflow-hidden bg-gradient-to-l from-[var(--scrim-deep)] via-secondary to-brand-600 py-12" role="region" aria-label="סטטיסטיקות הפלטפורמה">
         {/* Subtle pattern overlay */}
         <div className="pointer-events-none absolute inset-0 opacity-[0.04]" aria-hidden="true"
           style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "24px 24px" }}
@@ -174,7 +159,7 @@ export default function Home() {
             className="grid grid-cols-2 gap-6 text-center md:grid-cols-4 md:gap-0"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0 }}
             variants={staggerContainer}
           >
             <StatItem value="12" label="שבועות" />
@@ -192,7 +177,7 @@ export default function Home() {
             className="mx-auto mb-4 max-w-xl text-center"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
@@ -209,7 +194,7 @@ export default function Home() {
             className="mt-12 grid gap-6 md:grid-cols-3"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={staggerContainer}
           >
             <FeatureCard
@@ -291,7 +276,7 @@ export default function Home() {
             className="mx-auto mb-4 max-w-xl text-center"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
@@ -305,7 +290,7 @@ export default function Home() {
             className="mx-auto mb-12 max-w-3xl"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             <Image
@@ -321,7 +306,7 @@ export default function Home() {
             className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={staggerContainer}
           >
             <EcosystemCard
@@ -383,7 +368,7 @@ export default function Home() {
             className="mx-auto mb-4 max-w-xl text-center"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
@@ -400,7 +385,7 @@ export default function Home() {
             className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={staggerContainer}
           >
             <ToolCard
@@ -432,7 +417,7 @@ export default function Home() {
             className="mt-8 text-center"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             <Link
@@ -455,7 +440,7 @@ export default function Home() {
             className="mx-auto mb-4 max-w-xl text-center"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
@@ -470,46 +455,46 @@ export default function Home() {
             className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={staggerContainer}
           >
             <PhaseCard step="1" color="from-brand-500 to-brand-600" title="גישה" weeks="שבועות 1-3" description="עבודה פנימית, סיפורים, גבולות" image="/images/illustrations/step-1.webp" imageAlt="איור: אדם יושב לבדו על גבעה בשעת דמדומים, פונה פנימה, ולמרגלותיו שתיל ושורשיו באדמה" />
-            <PhaseCard step="2" color="from-blue-500 to-blue-600" title="תקשורת" weeks="שבועות 4-5" description="היכרות עצמית, רגשות, צרכים" image="/images/illustrations/step-2.webp" imageAlt="איור: שני אנשים עומדים זה מול זה על גבעה, ובועת דיבור רכה וריקה מרחפת ביניהם" />
+            <PhaseCard step="2" color="from-secondary to-secondary-dark" title="תקשורת" weeks="שבועות 4-5" description="היכרות עצמית, רגשות, צרכים" image="/images/illustrations/step-2.webp" imageAlt="איור: שני אנשים עומדים זה מול זה על גבעה, ובועת דיבור רכה וריקה מרחפת ביניהם" />
             <PhaseCard step="3" color="from-accent-400 to-accent-500" title="משיכה" weeks="שבועות 6-9" description="אומץ, היכרויות, דייטים" image="/images/illustrations/step-3.webp" imageAlt="איור: שני שבילים מתפתלים על גבעות מתקרבים זה לזה, אדם הולך על כל אחד מהם, וזוהר חם במקום המפגש" />
-            <PhaseCard step="4" color="from-brand-400 to-blue-500" title="חיבור" weeks="שבוע 10" description="כימיה, הקשבה, יצירת הזדמנויות" image="/images/illustrations/step-4.webp" imageAlt="איור: שני אנשים עומדים זה לצד זה על גבעה, ידיהם כמעט נוגעות, ומטילים צל משותף אחד" />
-            <PhaseCard step="5" color="from-blue-400 to-brand-400" title="אינטימיות" weeks="שבוע 11" description="קרבה מבחירה, פרטיות ושאלות שאפשר לדלג עליהן" image="/images/illustrations/step-5.webp" imageAlt="איור: שני אנשים יושבים קרוב זה לזה על גבעה, מוקפים במעגל אחד של אור חם" />
-            <PhaseCard step="6" color="from-blue-500 to-brand-500" title="מחויבות" weeks="שבוע 12" description="שיחה על ערכים, ציפיות ובחירה הדדית בלי לחץ" image="/images/illustrations/step-6.webp" imageAlt="איור: שני אנשים הולכים יחד במעלה שביל מתפתל לעבר שמש עולה, ובראש הגבעה נראית קשת" />
+            <PhaseCard step="4" color="from-brand-400 to-secondary" title="חיבור" weeks="שבוע 10" description="כימיה, הקשבה, יצירת הזדמנויות" image="/images/illustrations/step-4.webp" imageAlt="איור: שני אנשים עומדים זה לצד זה על גבעה, ידיהם כמעט נוגעות, ומטילים צל משותף אחד" />
+            <PhaseCard step="5" color="from-secondary-light to-brand-500" title="אינטימיות" weeks="שבוע 11" description="קרבה מבחירה, פרטיות ושאלות שאפשר לדלג עליהן" image="/images/illustrations/step-5.webp" imageAlt="איור: שני אנשים יושבים קרוב זה לזה על גבעה, מוקפים במעגל אחד של אור חם" />
+            <PhaseCard step="6" color="from-secondary to-brand-600" title="מחויבות" weeks="שבוע 12" description="שיחה על ערכים, ציפיות ובחירה הדדית בלי לחץ" image="/images/illustrations/step-6.webp" imageAlt="איור: שני אנשים הולכים יחד במעלה שביל מתפתל לעבר שמש עולה, ובראש הגבעה נראית קשת" />
           </motion.div>
         </div>
       </section>
 
       {/* Purchase containment notice: paid offers are not yet approved or enabled. */}
       <section
-        className="border-t border-brand-100/30 bg-gradient-to-b from-[var(--background)] to-brand-50/20 py-20 dark:border-blue-100/10 dark:to-blue-50/5"
+        className="border-t border-border bg-muted/40 py-20"
         role="region"
         aria-labelledby="availability-heading"
       >
         <div className="container mx-auto px-4">
           <motion.div
-            className="mx-auto max-w-2xl rounded-2xl border border-brand-200/60 bg-white p-8 text-center shadow-sm dark:border-brand-500/20 dark:bg-zinc-900"
+            className="mx-auto max-w-2xl rounded-2xl border border-border bg-card p-8 text-center shadow-sm"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
-            <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
+            <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-primary">
               זמינות והרשמה
             </span>
-            <h2 id="availability-heading" className="mb-4 text-3xl font-bold text-blue-500 dark:text-white">
+            <h2 id="availability-heading" className="mb-4 text-3xl font-bold text-secondary dark:text-white">
               הרכישה המקוונת עדיין לא פתוחה
             </h2>
-            <p className="mx-auto mb-6 max-w-xl leading-relaxed text-blue-500/75 dark:text-zinc-400">
+            <p className="mx-auto mb-6 max-w-xl leading-relaxed text-muted-foreground">
               המחירים והמסלולים טרם אושרו, ואין כרגע מסלול תשלום או הרשאת תוכן
               פעילים. פתיחת חשבון לבדה אינה מקנה גישה לקורס בתשלום.
             </p>
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-brand-200 px-6 text-sm font-semibold text-brand-600 transition-colors hover:bg-brand-50 dark:border-brand-700 dark:text-brand-400 dark:hover:bg-zinc-800"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-brand-300 bg-brand-50 px-7 py-2.5 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100 dark:border-primary/40 dark:bg-brand-50/40 dark:text-primary dark:hover:bg-brand-100/40"
             >
               בירור זמינות
             </Link>
@@ -527,10 +512,10 @@ export default function Home() {
       <section className="py-20" role="region" aria-labelledby="cta-heading">
         <div className="container mx-auto px-4">
           <motion.div
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-blue-600 p-12 text-center shadow-2xl shadow-brand-500/25 md:p-16 lg:p-20"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-[var(--scrim-deep)] p-12 text-center shadow-2xl shadow-primary/20 md:p-16 lg:p-20"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             variants={fadeIn}
           >
             {/* Decorative circles */}
@@ -543,11 +528,7 @@ export default function Home() {
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none animate-float-slow absolute top-8 right-8 h-24 w-24 rounded-full bg-accent-400/15 blur-2xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none animate-float absolute bottom-12 left-16 h-32 w-32 rounded-full bg-blue-500/20 blur-2xl"
+              className="pointer-events-none animate-float-slow absolute top-8 right-8 h-24 w-24 rounded-full bg-accent-300/20 blur-2xl"
               aria-hidden="true"
             />
 
@@ -555,18 +536,18 @@ export default function Home() {
               <h2 id="cta-heading" className="mb-4 text-3xl font-black text-white md:text-4xl lg:text-5xl">
                 מוכנים להתחיל את המסע?
               </h2>
-              <p className="mx-auto mb-8 max-w-md text-lg text-white/80">
+              <p className="mx-auto mb-8 max-w-md text-lg text-white/90">
                 אפשר להכיר את מבנה התוכנית, לקרוא את חומרי ההסבר ולבחור אם
                 התרגול מתאים לך — בלי הבטחה לתוצאה קבועה.
               </p>
               <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
                   href="/contact"
-                  className="inline-flex h-12 items-center justify-center rounded-xl bg-white px-8 text-base font-semibold text-brand-600 shadow-lg transition-all hover:bg-brand-50 hover:shadow-xl"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-9 py-3 text-base font-semibold text-brand-700 shadow-lg transition-all hover:bg-brand-50 hover:shadow-xl active:scale-[0.97]"
                 >
                   בדקו זמינות
                   <svg
-                    className="mr-2 h-4 w-4 rotate-180"
+                    className="ms-2 h-4 w-4 scale-x-[-1]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -582,9 +563,9 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/courses"
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-white/30 px-8 text-base font-semibold text-white transition-all hover:bg-white/10"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/40 px-9 py-3 text-base font-semibold text-white transition-all hover:bg-white/15 active:scale-[0.97]"
                 >
-                  צפה בתכנים
+                  צפו בתכנים
                 </Link>
               </div>
             </div>
@@ -606,7 +587,7 @@ function StatItem({ value, label, hasDivider }: { value: string; label: string; 
         className="text-4xl font-black text-white drop-shadow-sm md:text-5xl [font-variant-numeric:tabular-nums]"
         initial={{ opacity: 0, scale: 0.5 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 0 }}
         transition={{ type: "spring", stiffness: 200, damping: 15 }}
       >
         <CountUp>{value}</CountUp>
@@ -799,7 +780,7 @@ function SuccessStoriesSection() {
           className="mx-auto mb-4 max-w-xl text-center"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0 }}
           variants={fadeIn}
         >
           <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
@@ -814,7 +795,7 @@ function SuccessStoriesSection() {
           className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0 }}
           variants={staggerContainer}
         >
           {displayStories.map((story) => (
@@ -871,7 +852,7 @@ function SuccessStoriesSection() {
           className="mt-8 text-center"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0 }}
           variants={fadeIn}
         >
           <Link
@@ -904,7 +885,7 @@ function FeaturedBlogSection() {
           className="mx-auto mb-4 max-w-xl text-center"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0 }}
           variants={fadeIn}
         >
           <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-wider text-brand-500">
@@ -919,7 +900,7 @@ function FeaturedBlogSection() {
           className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0 }}
           variants={staggerContainer}
         >
           {posts.map((post) => (
@@ -966,7 +947,7 @@ function FeaturedBlogSection() {
           className="mt-8 text-center"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0 }}
           variants={fadeIn}
         >
           <Link

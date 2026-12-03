@@ -8,6 +8,7 @@ import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
 import { GoogleAnalyticsScript } from "@/components/analytics/ga-script";
 import { AnalyticsProvider } from "@/components/analytics/analytics-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ErrorTracker } from "@/components/analytics/error-tracker";
 import { WebsiteJsonLd, HomePageFallback } from "@/components/seo/json-ld";
 import { siteConfig } from "@/lib/site-config";
@@ -91,8 +92,13 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider localization={heIL}>
-      <html lang="he" dir="rtl" data-scroll-behavior="smooth">
+      <html lang="he" dir="rtl" data-scroll-behavior="smooth" suppressHydrationWarning>
         <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}}catch(e){}})();`,
+            }}
+          />
           <WebsiteJsonLd />
         </head>
         <body className={`${heebo.variable} font-sans antialiased`}>
@@ -100,17 +106,19 @@ export default function RootLayout({
           <HomePageFallback />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-lg focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-full focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
           >
             דלג לתוכן הראשי
           </a>
-          <ConvexClientProvider>
-            <Suspense>
-              <AnalyticsProvider>
-                <MotionProvider>{children}</MotionProvider>
-              </AnalyticsProvider>
-            </Suspense>
-          </ConvexClientProvider>
+          <ThemeProvider>
+            <ConvexClientProvider>
+              <Suspense>
+                <AnalyticsProvider>
+                  <MotionProvider>{children}</MotionProvider>
+                </AnalyticsProvider>
+              </Suspense>
+            </ConvexClientProvider>
+          </ThemeProvider>
           <ErrorTracker />
           <ServiceWorkerRegister />
         </body>

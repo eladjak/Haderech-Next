@@ -353,7 +353,7 @@ type DetailedCourse = {
 
 const COURSE_GRADIENTS = [
   "from-brand-500 to-brand-700",
-  "from-emerald-500 to-teal-600",
+  "from-secondary to-accent-500",
   "from-purple-500 to-indigo-600",
   "from-orange-500 to-amber-600",
   "from-blue-500 to-cyan-600",

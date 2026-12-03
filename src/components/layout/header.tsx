@@ -14,6 +14,8 @@ import {
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { SearchButton } from "@/components/layout/search-button";
 import { DEMO_MODE } from "@/components/providers/demo-provider";
+import { useTheme } from "@/components/providers/theme-provider";
+import { CROSS_LINKS } from "@/lib/links";
 
 function SignedInContent({ children }: { children: React.ReactNode }) {
   if (DEMO_MODE) return <>{children}</>;
@@ -29,6 +31,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -59,27 +62,47 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className={`sticky top-0 z-50 w-full border-b ${scrolled ? "border-brand-100/80 bg-white/90 shadow-sm shadow-brand-500/5 dark:border-zinc-700 dark:bg-zinc-950/90" : "border-brand-100/40 bg-white/70 dark:border-zinc-800/60 dark:bg-zinc-950/70"} glass`}>
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-3">
+    <header
+      className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
+        scrolled
+          ? "border-border bg-background/95 shadow-sm shadow-primary/5"
+          : "border-border/60 bg-background/85"
+      } glass`}
+    >
+      <div className="container mx-auto flex h-16 items-center justify-between gap-2 px-4">
+        {/* Canonical Omanut HaKesher Logo + HaDerech wordmark */}
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5 transition-opacity hover:opacity-90"
+          aria-label="הדרך · מבית אומנות הקשר — דף הבית"
+        >
           <Image
-            src="/images/haderech-logo-square.jpg"
-            alt=""
-            width={40}
-            height={40}
-            className="h-9 w-9 rounded-lg md:h-10 md:w-10"
+            src="/images/logo.png"
+            alt="לוגו אומנות הקשר"
+            width={140}
+            height={50}
+            className="h-9 w-auto md:h-11"
             priority
           />
-          <div className="flex flex-col">
-            <span className="text-base font-bold leading-tight text-blue-500 dark:text-white">הדרך</span>
-            <span className="hidden text-[10px] leading-tight text-zinc-400 sm:block dark:text-zinc-500">
+          <span
+            aria-hidden="true"
+            className="hidden h-6 w-px bg-border sm:inline-block"
+          />
+          <div className="hidden flex-col sm:flex">
+            <span className="text-sm font-bold leading-tight text-secondary dark:text-white">
+              הדרך
+            </span>
+            <span className="text-[11px] leading-tight text-muted-foreground">
               מבית אומנות הקשר
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="ניווט ראשי">
+        <nav
+          className="hidden items-center gap-0.5 lg:flex"
+          aria-label="ניווט ראשי"
+        >
           <NavLink href="/courses">קורסים</NavLink>
           <NavLink href="/blog">בלוג</NavLink>
           <NavLink href="/pricing">מחירים</NavLink>
@@ -92,27 +115,85 @@ export function Header() {
             <NavLink href="/tools">כלים</NavLink>
             <NavLink href="/mentoring">ייעוץ אישי</NavLink>
           </SignedInContent>
+          <a
+            href={CROSS_LINKS.toMain.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-underline relative inline-flex min-h-[44px] items-center rounded-full px-3 py-2 text-sm font-medium text-secondary transition-colors hover:bg-brand-50 hover:text-brand-600 dark:text-foreground/80 dark:hover:bg-muted dark:hover:text-primary"
+          >
+            {CROSS_LINKS.toMain.label}
+          </a>
         </nav>
 
-        <div className="flex items-center gap-3">
+        {/* Actions: Search + Theme Toggle + Auth + Pill CTA */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <SearchButton />
+
+          {/* Theme toggle (Gender toggle deliberately omitted on LMS per BRAND.md) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+            aria-label={theme === "dark" ? "עבור למצב בהיר" : "עבור למצב כהה"}
+          >
+            {theme === "dark" ? (
+              <svg
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            )}
+          </button>
+
           {DEMO_MODE && (
-            <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+            <span className="hidden items-center gap-1.5 rounded-full bg-accent-300/30 px-3 py-1 text-xs font-medium text-foreground lg:inline-flex">
               Demo Admin
             </span>
           )}
+
           <SignedOutContent>
             <SignInButton mode="modal">
-              <button className="hidden rounded-lg px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900 hover:bg-zinc-50 md:inline-flex dark:text-zinc-400 dark:hover:text-white dark:hover:bg-zinc-800">
+              <button
+                type="button"
+                className="hidden min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-muted hover:text-foreground lg:inline-flex"
+              >
                 התחברות
               </button>
             </SignInButton>
             <SignUpButton mode="modal">
-              <button className="hidden rounded-lg bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-2 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110 md:inline-flex">
+              <button
+                type="button"
+                className="hidden min-h-[44px] items-center rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-brand-600 active:scale-[0.97] lg:inline-flex"
+              >
                 הרשמה חינמית
               </button>
             </SignUpButton>
           </SignedOutContent>
+
           <SignedInContent>
             {!DEMO_MODE && <NotificationBell />}
             {!DEMO_MODE && (
@@ -120,30 +201,56 @@ export function Header() {
                 afterSignOutUrl="/"
                 appearance={{
                   elements: {
-                    avatarBox: "h-9 w-9 ring-2 ring-brand-100 dark:ring-zinc-700",
+                    avatarBox: "h-9 w-9 ring-2 ring-brand-200 dark:ring-border",
                   },
                 }}
               />
             )}
+            <Link
+              href="/dashboard"
+              className="hidden min-h-[44px] items-center rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-brand-600 active:scale-[0.97] lg:inline-flex"
+            >
+              המשך לימוד
+            </Link>
           </SignedInContent>
 
           {/* Mobile Menu Button */}
           <button
             ref={mobileMenuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 md:hidden dark:text-zinc-400 dark:hover:bg-zinc-800"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-muted lg:hidden"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileMenuOpen ? "סגירת תפריט ניווט" : "פתיחת תפריט ניווט"}
           >
             {mobileMenuOpen ? (
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             ) : (
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <line x1="3" y1="12" x2="21" y2="12" />
                 <line x1="3" y1="18" x2="21" y2="18" />
@@ -157,46 +264,110 @@ export function Header() {
       <div
         id="mobile-nav-menu"
         hidden={!mobileMenuOpen}
-        className={`border-t border-brand-100/40 bg-white/95 glass px-4 md:hidden dark:border-zinc-800 dark:bg-zinc-950/95 overflow-hidden transition-opacity duration-200 ease-out ${mobileMenuOpen ? "max-h-[80vh] py-4 opacity-100" : "max-h-0 py-0 opacity-0 pointer-events-none"}`}
+        className={`glass overflow-hidden border-t border-border bg-background/95 px-4 transition-opacity duration-200 ease-out lg:hidden ${
+          mobileMenuOpen
+            ? "max-h-[82vh] overflow-y-auto py-4 opacity-100"
+            : "pointer-events-none max-h-0 py-0 opacity-0"
+        }`}
       >
-          <nav className="flex flex-col gap-1" aria-label="תפריט ניווט נייד">
-            <MobileNavLink href="/search" onClick={closeMobileMenu}>חיפוש</MobileNavLink>
-            <MobileNavLink href="/courses" onClick={closeMobileMenu}>קורסים</MobileNavLink>
-            <MobileNavLink href="/blog" onClick={closeMobileMenu}>בלוג</MobileNavLink>
-            <MobileNavLink href="/pricing" onClick={closeMobileMenu}>מחירים</MobileNavLink>
-            <SignedInContent>
-              <MobileNavLink href="/dashboard" onClick={closeMobileMenu}>האזור שלי</MobileNavLink>
-              <MobileNavLink href="/daily" onClick={closeMobileMenu}>תוכן יומי</MobileNavLink>
-              <MobileNavLink href="/community" onClick={closeMobileMenu}>קהילה</MobileNavLink>
-              <MobileNavLink href="/chat" onClick={closeMobileMenu}>צ&apos;אט AI</MobileNavLink>
-              <MobileNavLink href="/simulator" onClick={closeMobileMenu}>סימולטור דייטים</MobileNavLink>
-              <MobileNavLink href="/tools" onClick={closeMobileMenu}>כלים</MobileNavLink>
-              <MobileNavLink href="/mentoring" onClick={closeMobileMenu}>ייעוץ אישי</MobileNavLink>
-              <MobileNavLink href="/notifications" onClick={closeMobileMenu}>התראות</MobileNavLink>
-              <MobileNavLink href="/student/dashboard" onClick={closeMobileMenu}>מעקב התקדמות</MobileNavLink>
-              <MobileNavLink href="/certificates" onClick={closeMobileMenu}>תעודות</MobileNavLink>
-            </SignedInContent>
-            <SignedOutContent>
-              <div className="flex gap-3 pt-3">
-                <SignInButton mode="modal">
-                  <button className="flex-1 min-h-[44px] rounded-lg border border-zinc-200 px-4 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-900">
-                    התחברות
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button className="flex-1 min-h-[44px] rounded-lg bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md">
-                    הרשמה
-                  </button>
-                </SignUpButton>
-              </div>
-            </SignedOutContent>
-          </nav>
+        <nav className="flex flex-col gap-1" aria-label="תפריט ניווט נייד">
+          <MobileNavLink href="/search" onClick={closeMobileMenu}>
+            חיפוש
+          </MobileNavLink>
+          <MobileNavLink href="/courses" onClick={closeMobileMenu}>
+            קורסים
+          </MobileNavLink>
+          <MobileNavLink href="/blog" onClick={closeMobileMenu}>
+            בלוג
+          </MobileNavLink>
+          <MobileNavLink href="/pricing" onClick={closeMobileMenu}>
+            מחירים
+          </MobileNavLink>
+          <SignedInContent>
+            <MobileNavLink href="/dashboard" onClick={closeMobileMenu}>
+              האזור שלי
+            </MobileNavLink>
+            <MobileNavLink href="/daily" onClick={closeMobileMenu}>
+              תוכן יומי
+            </MobileNavLink>
+            <MobileNavLink href="/community" onClick={closeMobileMenu}>
+              קהילה
+            </MobileNavLink>
+            <MobileNavLink href="/chat" onClick={closeMobileMenu}>
+              צ&apos;אט AI
+            </MobileNavLink>
+            <MobileNavLink href="/simulator" onClick={closeMobileMenu}>
+              סימולטור דייטים
+            </MobileNavLink>
+            <MobileNavLink href="/tools" onClick={closeMobileMenu}>
+              כלים
+            </MobileNavLink>
+            <MobileNavLink href="/mentoring" onClick={closeMobileMenu}>
+              ייעוץ אישי
+            </MobileNavLink>
+            <MobileNavLink href="/notifications" onClick={closeMobileMenu}>
+              התראות
+            </MobileNavLink>
+            <MobileNavLink href="/student/dashboard" onClick={closeMobileMenu}>
+              מעקב התקדמות
+            </MobileNavLink>
+            <MobileNavLink href="/certificates" onClick={closeMobileMenu}>
+              תעודות
+            </MobileNavLink>
+          </SignedInContent>
+          <a
+            href={CROSS_LINKS.toMain.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMobileMenu}
+            className="flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-semibold text-secondary transition-colors hover:bg-brand-50 hover:text-brand-600 dark:text-foreground"
+          >
+            {CROSS_LINKS.toMain.label}
+          </a>
+          <SignedOutContent>
+            <div className="flex gap-3 pt-3">
+              <SignInButton mode="modal">
+                <button
+                  type="button"
+                  className="min-h-[44px] flex-1 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  התחברות
+                </button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button
+                  type="button"
+                  className="min-h-[44px] flex-1 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-600"
+                >
+                  הרשמה
+                </button>
+              </SignUpButton>
+            </div>
+          </SignedOutContent>
+          <SignedInContent>
+            <div className="pt-3">
+              <Link
+                href="/dashboard"
+                onClick={closeMobileMenu}
+                className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-600"
+              >
+                המשך לימוד
+              </Link>
+            </div>
+          </SignedInContent>
+        </nav>
       </div>
     </header>
   );
 }
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+function NavLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const isActive = pathname === href || pathname.startsWith(href + "/");
 
@@ -204,14 +375,26 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`nav-underline relative inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium ${isActive ? "bg-brand-50/80 text-brand-700 dark:bg-zinc-800 dark:text-white" : "text-zinc-600 hover:bg-brand-50/80 hover:text-brand-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"}`}
+      className={`nav-underline relative inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+        isActive
+          ? "bg-brand-50 text-brand-700 dark:bg-muted dark:text-primary"
+          : "text-foreground/75 hover:bg-brand-50/70 hover:text-brand-700 dark:text-foreground/75 dark:hover:bg-muted dark:hover:text-primary"
+      }`}
     >
       {children}
     </Link>
   );
 }
 
-function MobileNavLink({ href, onClick, children }: { href: string; onClick: () => void; children: React.ReactNode }) {
+function MobileNavLink({
+  href,
+  onClick,
+  children,
+}: {
+  href: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const isActive = pathname === href || pathname.startsWith(href + "/");
 
@@ -220,7 +403,11 @@ function MobileNavLink({ href, onClick, children }: { href: string; onClick: () 
       href={href}
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
-      className={`flex min-h-[44px] items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive ? "bg-brand-50 text-brand-700 dark:bg-zinc-800 dark:text-white" : "text-zinc-700 hover:bg-brand-50 hover:text-brand-700 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"}`}
+      className={`flex min-h-[44px] items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+        isActive
+          ? "bg-brand-50 text-brand-700 dark:bg-muted dark:text-primary"
+          : "text-foreground/80 hover:bg-brand-50/70 hover:text-brand-700 dark:hover:bg-muted dark:hover:text-primary"
+      }`}
     >
       {children}
     </Link>

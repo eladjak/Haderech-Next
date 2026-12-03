@@ -8,7 +8,7 @@ import { formatPrice } from "@/lib/pricing";
 
 const PLAN_COLORS: Record<string, string> = {
   free: "#6B7280",
-  basic: "#3B82F6",
+  basic: "#1E3A5F",
   premium: "#8B5CF6",
   vip: "#F59E0B",
 };

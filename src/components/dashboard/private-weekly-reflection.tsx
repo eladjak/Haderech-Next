@@ -60,11 +60,11 @@ export function PrivateWeeklyReflection() {
 
   return (
     <section
-      className="mt-8 rounded-3xl border border-sky-200 bg-sky-50/70 p-6 shadow-sm dark:border-sky-800 dark:bg-sky-950/20 sm:p-8"
+      className="mt-8 rounded-3xl border border-border bg-muted/50 p-6 shadow-sm sm:p-8"
       aria-labelledby="private-weekly-reflection-title"
     >
       <div className="mb-6 max-w-2xl">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-600 dark:text-primary">
           עצירה קצרה, בלי ציון
         </p>
         <h2
@@ -97,7 +97,7 @@ export function PrivateWeeklyReflection() {
               maxLength={500}
               rows={5}
               placeholder={placeholder}
-              className="w-full resize-y rounded-xl border border-sky-200 bg-white p-3 text-sm leading-relaxed text-zinc-900 outline-none transition focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 dark:border-sky-800 dark:bg-zinc-950 dark:text-white"
+              className="w-full resize-y rounded-xl border border-border bg-card p-3 text-sm leading-relaxed text-foreground outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
             />
           </label>
         ))}
@@ -108,7 +108,7 @@ export function PrivateWeeklyReflection() {
           type="button"
           onClick={copyReflection}
           disabled={!hasContent}
-          className="inline-flex min-h-11 items-center rounded-xl bg-sky-700 px-5 text-sm font-semibold text-white hover:bg-sky-800 disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex min-h-11 items-center rounded-full bg-brand-500 px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-45"
         >
           להעתיק לעצמי
         </button>

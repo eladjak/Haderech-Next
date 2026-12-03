@@ -71,7 +71,7 @@ const TOPICS: Topic[] = [
     icon: "🌱",
     prompt:
       "אני בזוגיות כבר כמה חודשים והיחסים טובים, אבל רוצה להעמיק את הקשר ולהרגיש שאנחנו באמת מחוברים. איך עושים את זה?",
-    color: "from-teal-400/20 to-teal-500/10 border-teal-200/60 text-teal-700 hover:border-teal-300/80 dark:border-teal-500/20 dark:text-teal-300 dark:hover:border-teal-400/40",
+    color: "from-amber-400/20 to-amber-500/10 border-amber-200/70 text-amber-800 hover:border-amber-300 dark:border-amber-500/25 dark:text-amber-300 dark:hover:border-amber-400/40",
   },
 ];
 

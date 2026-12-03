@@ -45,7 +45,7 @@ const VALUE_INFO: Record<ValueKey, ValueInfo> = {
   communication: {
     label: "תקשורת",
     description: "בתשובות שבחרת הופיעה העדפה לשיחה, כנות ובהירות הדדית.",
-    color: "#3B82F6",
+    color: "#1E3A5F",
     emoji: "💬",
   },
   trust: {
@@ -81,7 +81,7 @@ const VALUE_INFO: Record<ValueKey, ValueInfo> = {
   stability: {
     label: "יציבות",
     description: "בתשובות שבחרת הופיעה העדפה לשגרה, תכנון ויציבות מעשית או רגשית.",
-    color: "#14B8A6",
+    color: "#D4A853",
     emoji: "⚓",
   },
   romance: {

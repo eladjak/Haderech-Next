@@ -44,7 +44,7 @@ interface ConfettiParticle {
 }
 
 function createConfettiParticles(): ConfettiParticle[] {
-  const colors = ["#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444"];
+  const colors = ["#E85D75", "#1E3A5F", "#D4A853", "#F08C9E", "#2C5280", "#E8C97D"];
   return Array.from({ length: 30 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,
@@ -461,7 +461,7 @@ export default function DailyPage() {
 
           {/* Challenge Card */}
           {displayContent?.challenge && (
-            <article className="overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-teal-50/60 p-6 shadow-sm dark:border-emerald-800/40 dark:from-emerald-950/40 dark:to-teal-950/20">
+            <article className="overflow-hidden rounded-3xl border border-brand-200/80 bg-gradient-to-br from-brand-50 to-muted/60 p-6 shadow-sm dark:border-border dark:from-brand-50/30 dark:to-muted/20">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-100 text-xl dark:bg-emerald-900/40" aria-hidden="true">

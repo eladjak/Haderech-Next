@@ -6,7 +6,7 @@ export function SearchButton() {
   return (
     <Link
       href="/search"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-brand-50 hover:text-brand-600 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-muted hover:text-brand-600 dark:hover:text-primary"
       aria-label="חיפוש"
     >
       <svg

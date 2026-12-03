@@ -410,7 +410,7 @@ const BASIC_TIER: PricingTier = {
   annualSavingsPercent: 37,
   badge: null,
   isRecommended: false,
-  accentColor: "#3B82F6", // blue-500
+  accentColor: "#E85D75", // primary rose-coral
   icon: "Compass",
   maxUsers: 1,
   features: {
