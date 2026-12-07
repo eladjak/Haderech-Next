@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Heebo } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { SkipLink } from "@/components/layout/skip-link";
 import { heIL } from "@clerk/localizations";
 import { ConvexClientProvider } from "@/components/providers/convex-provider";
 import { ServiceWorkerRegister } from "@/components/pwa/sw-register";
@@ -91,7 +92,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider localization={heIL}>
+    <ClerkProvider localization={heIL} afterSignOutUrl="/">
       <html lang="he" dir="rtl" data-scroll-behavior="smooth" suppressHydrationWarning>
         <head>
           <script
@@ -104,12 +105,7 @@ export default function RootLayout({
         <body className={`${heebo.variable} font-sans antialiased`}>
           <GoogleAnalyticsScript />
           <HomePageFallback />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-full focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
-          >
-            דלג לתוכן הראשי
-          </a>
+          <SkipLink />
           <ThemeProvider>
             <ConvexClientProvider>
               <Suspense>

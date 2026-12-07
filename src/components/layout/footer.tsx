@@ -172,6 +172,9 @@ export function Footer() {
               אודות
             </Link>
             <span className="text-white/30" aria-hidden="true">|</span>
+            <Link href="/privacy">פרטיות</Link>
+            <Link href="/terms">תנאי שימוש</Link>
+            <Link href="/accessibility">נגישות</Link>
             <span>נבנה באהבה לקשרים טובים יותר</span>
           </div>
         </div>
