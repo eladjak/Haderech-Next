@@ -262,10 +262,10 @@ export function Header() {
       <div
         id="mobile-nav-menu"
         hidden={!mobileMenuOpen}
-        className={`glass overflow-hidden border-t border-border bg-background/95 px-4 transition-opacity duration-200 ease-out lg:hidden ${
+        className={`glass border-t border-border bg-background/95 px-4 transition-opacity duration-200 ease-out lg:hidden ${
           mobileMenuOpen
             ? "max-h-[82vh] overflow-y-auto py-4 opacity-100"
-            : "pointer-events-none max-h-0 py-0 opacity-0"
+            : "pointer-events-none max-h-0 overflow-hidden py-0 opacity-0"
         }`}
       >
         <nav className="flex flex-col gap-1" aria-label="תפריט ניווט נייד">
