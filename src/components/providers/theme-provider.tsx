@@ -25,13 +25,13 @@ let fallbackTheme: Theme | null = null;
 
 function getThemeSnapshot(): Theme {
   if (typeof window === "undefined") return "light";
+  if (fallbackTheme) return fallbackTheme;
   try {
     const stored = window.localStorage.getItem(THEME_KEY);
     if (stored === "dark" || stored === "light") return stored;
   } catch {
     // Use the in-memory choice when storage is unavailable.
   }
-  if (fallbackTheme) return fallbackTheme;
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
@@ -75,10 +75,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const nextTheme: Theme = getThemeSnapshot() === "light" ? "dark" : "light";
-    fallbackTheme = nextTheme;
     try {
       window.localStorage.setItem(THEME_KEY, nextTheme);
+      fallbackTheme = null;
     } catch {
+      fallbackTheme = nextTheme;
       // Visual toggle still works when storage is unavailable.
     }
     applyTheme(nextTheme);
