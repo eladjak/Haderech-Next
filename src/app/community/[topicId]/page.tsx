@@ -301,7 +301,7 @@ export default function TopicDetailPage() {
           </p>
           <Link
             href="/community"
-            className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:brightness-110"
+            className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#962440]"
           >
             חזור לקהילה
           </Link>
@@ -484,7 +484,7 @@ export default function TopicDetailPage() {
                     <button
                       type="submit"
                       disabled={submittingReply || !replyContent.trim()}
-                      className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110 disabled:opacity-50"
+                      className="rounded-xl bg-[#B83250] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440] disabled:opacity-50"
                     >
                       {submittingReply ? "שולח..." : "פרסם תגובה"}
                     </button>
@@ -499,7 +499,7 @@ export default function TopicDetailPage() {
                   יש להתחבר כדי להגיב
                 </p>
                 <SignInButton mode="modal">
-                  <button className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:brightness-110">
+                  <button className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#962440]">
                     התחברות
                   </button>
                 </SignInButton>

@@ -303,7 +303,7 @@ export function LessonAdvisor({ lessonId, userId }: LessonAdvisorProps) {
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-40"
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#B83250] text-white shadow-sm transition-opacity hover:bg-[#962440] disabled:opacity-40"
               aria-label="שלח"
             >
               <svg className="h-5 w-5 -scale-x-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">

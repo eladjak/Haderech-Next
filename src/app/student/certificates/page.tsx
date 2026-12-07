@@ -80,7 +80,7 @@ export default function StudentCertificatesPage() {
               </p>
               <Link
                 href="/courses"
-                className="inline-flex h-10 items-center rounded-full bg-gradient-to-l from-brand-500 to-brand-600 px-6 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110"
+                className="inline-flex h-10 items-center rounded-full bg-[#B83250] px-6 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]"
               >
                 עבור לקורסים
               </Link>

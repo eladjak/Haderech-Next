@@ -84,7 +84,7 @@ export function RecommendedCourses() {
 
             <Link
               href={`/courses/${course._id}`}
-              className="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-[#B83250] px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]"
             >
               צפה בקורס
             </Link>

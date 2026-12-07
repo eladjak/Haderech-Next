@@ -344,7 +344,7 @@ export function SessionFeedback({
           <button
             type="button"
             onClick={onRestart}
-            className="flex-1 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110"
+            className="flex-1 rounded-xl bg-[#B83250] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]"
           >
             נסה שוב
           </button>

@@ -140,7 +140,7 @@ function BookingModal({
             </button>
             <Link
               href="/mentoring/sessions"
-              className="flex-1 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2.5 text-center text-sm font-medium text-white transition-all hover:shadow-md hover:brightness-110"
+              className="flex-1 rounded-xl bg-[#B83250] px-4 py-2.5 text-center text-sm font-medium text-white transition-all hover:shadow-md hover:bg-[#962440]"
             >
               הפגישות שלי
             </Link>
@@ -319,7 +319,7 @@ function BookingModal({
         <button
           onClick={handleSubmit}
           disabled={!selectedDate || !selectedTime || isSubmitting}
-          className="w-full rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl bg-[#B83250] px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? "שולח..." : "שלחו הזמנה"}
         </button>
@@ -423,14 +423,14 @@ function MentorCard({ mentor }: { mentor: MentorData }) {
         <Show when="signed-in">
           <button
             onClick={() => setShowBooking(true)}
-            className="w-full rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110"
+            className="w-full rounded-xl bg-[#B83250] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]"
           >
             הזמנת פגישה
           </button>
         </Show>
         <Show when="signed-out">
           <SignInButton mode="modal">
-            <button className="w-full rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110">
+            <button className="w-full rounded-xl bg-[#B83250] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]">
               התחברו כדי להזמין
             </button>
           </SignInButton>

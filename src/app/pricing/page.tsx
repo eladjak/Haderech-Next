@@ -262,7 +262,7 @@ function MainPricingCard({
             disabled={isCheckingOut}
             className={`flex h-11 w-full items-center justify-center rounded-xl text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
               isHighlighted
-                ? "bg-gradient-to-l from-brand-500 to-brand-600 text-white shadow-lg shadow-brand-500/25 hover:shadow-xl hover:brightness-110"
+                ? "bg-[#B83250] text-white shadow-lg shadow-brand-500/25 hover:shadow-xl hover:bg-[#962440]"
                 : "border border-brand-200 bg-white text-brand-600 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-transparent dark:text-brand-400 dark:hover:bg-brand-50/10"
             }`}
           >
@@ -273,7 +273,7 @@ function MainPricingCard({
             href="/sign-up"
             className={`flex h-11 w-full items-center justify-center rounded-xl text-sm font-semibold transition-all ${
               isHighlighted
-                ? "bg-gradient-to-l from-brand-500 to-brand-600 text-white shadow-lg shadow-brand-500/25 hover:shadow-xl hover:brightness-110"
+                ? "bg-[#B83250] text-white shadow-lg shadow-brand-500/25 hover:shadow-xl hover:bg-[#962440]"
                 : "border border-brand-200 bg-white text-brand-600 hover:bg-brand-50 dark:border-brand-500/30 dark:bg-transparent dark:text-brand-400 dark:hover:bg-brand-50/10"
             }`}
           >
@@ -490,7 +490,7 @@ function ComparisonTable({ isAnnual }: { isAnnual: boolean }) {
                   href="/sign-up"
                   className={`inline-flex h-9 items-center justify-center rounded-lg px-4 text-xs font-semibold transition-all ${
                     tier.isRecommended
-                      ? "bg-gradient-to-l from-brand-500 to-brand-600 text-white hover:brightness-110"
+                      ? "bg-[#B83250] text-white hover:bg-[#962440]"
                       : "border border-brand-200 text-brand-600 hover:bg-brand-50 dark:border-brand-500/30 dark:text-brand-400"
                   }`}
                 >

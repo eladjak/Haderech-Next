@@ -257,7 +257,7 @@ export default function ConversationStartersPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.15 }}
             onClick={handleGenerate}
-            className="mb-8 w-full rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-500/20 transition-all hover:shadow-brand-500/30 hover:opacity-90"
+            className="mb-8 w-full rounded-xl bg-[#B83250] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-500/20 transition-all hover:shadow-brand-500/30 hover:bg-[#962440]"
           >
             ✨ הצג הצעות
           </motion.button>

@@ -232,7 +232,7 @@ function NewTopicModal({
             <button
               type="submit"
               disabled={loading || !title.trim() || !content.trim()}
-              className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110 disabled:opacity-50"
+              className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440] disabled:opacity-50"
             >
               {loading ? "מפרסם..." : "פרסם פוסט"}
             </button>
@@ -432,7 +432,7 @@ export default function CommunityPage() {
           <Show when="signed-in">
             <button
               onClick={() => setShowNewTopicModal(true)}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110 hover:shadow-md"
+              className="flex items-center gap-2 rounded-xl bg-[#B83250] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440] hover:shadow-md"
             >
               <svg
                 className="h-4 w-4"
@@ -453,7 +453,7 @@ export default function CommunityPage() {
           </Show>
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button className="flex items-center gap-2 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110">
+              <button className="flex items-center gap-2 rounded-xl bg-[#B83250] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440]">
                 <svg
                   className="h-4 w-4"
                   fill="none"
@@ -519,7 +519,7 @@ export default function CommunityPage() {
             <Show when="signed-in">
               <button
                 onClick={() => setShowNewTopicModal(true)}
-                className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:brightness-110"
+                className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#962440]"
               >
                 כתוב פוסט ראשון
               </button>

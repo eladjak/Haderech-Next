@@ -369,7 +369,7 @@ export default function CourseDetailPage() {
                             ? `/courses/${courseId}/learn?lesson=${nextLessonToContinue._id}`
                             : `/courses/${courseId}/learn`
                         }
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-l from-brand-500 to-brand-600 px-8 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:shadow-xl hover:shadow-brand-500/30"
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#B83250] px-8 text-sm font-semibold text-white hover:bg-[#962440] shadow-lg shadow-brand-500/25 transition-all hover:shadow-xl hover:shadow-brand-500/30"
                       >
                         <svg
                           className="h-5 w-5"

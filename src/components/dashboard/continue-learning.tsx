@@ -98,7 +98,7 @@ export function ContinueLearning() {
 
         <Link
           href={`/courses/${data.courseId}/learn?lesson=${data.lastLesson._id}`}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-md transition-[transform,filter,box-shadow] hover:brightness-110 hover:shadow-lg active:scale-[0.96]"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#B83250] px-5 py-3 text-sm font-semibold text-white shadow-md transition-[transform,filter,box-shadow] hover:bg-[#962440] hover:shadow-lg active:scale-[0.96]"
         >
           לשיעור הבא
           <svg

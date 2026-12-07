@@ -119,7 +119,7 @@ export function ChatSidebar({
           <button
             type="button"
             onClick={onNewChat}
-            className="flex w-full items-center gap-2.5 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110"
+            className="flex w-full items-center gap-2.5 rounded-xl bg-[#B83250] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />

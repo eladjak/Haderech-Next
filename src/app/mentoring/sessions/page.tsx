@@ -303,7 +303,7 @@ function SessionsContent() {
           {activeTab === "upcoming" && (
             <Link
               href="/mentoring"
-              className="inline-flex rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110"
+              className="inline-flex rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440]"
             >
               מצאו מאמן/ת
             </Link>
@@ -343,7 +343,7 @@ export default function SessionsPage() {
               </div>
               <Link
                 href="/mentoring"
-                className="hidden items-center gap-2 rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110 sm:inline-flex"
+                className="hidden items-center gap-2 rounded-xl bg-[#B83250] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] sm:inline-flex"
               >
                 <svg
                   className="h-4 w-4"

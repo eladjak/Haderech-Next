@@ -427,7 +427,7 @@ function EnhancedCourseProgressCard({ course }: { course: DetailedCourse }) {
                   ? `/courses/${course.courseId}/lessons/${course.nextLessonId}`
                   : `/courses/${course.courseId}`
               }
-              className="mt-2 inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110 sm:mt-0"
+              className="mt-2 inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl bg-[#B83250] px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] sm:mt-0"
             >
               {course.percent === 100 ? "צפה בקורס" : "המשך ללמוד"}
             </Link>
@@ -938,7 +938,7 @@ function EmptyState() {
       <div className="flex flex-wrap justify-center gap-3">
         <Link
           href="/courses"
-          className="inline-flex min-h-11 items-center rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-[transform,filter,box-shadow] hover:brightness-110 hover:shadow-md active:scale-[0.96]"
+          className="inline-flex min-h-11 items-center rounded-xl bg-[#B83250] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-[transform,filter,box-shadow] hover:bg-[#962440] hover:shadow-md active:scale-[0.96]"
         >
           לראות את מסלול הלימוד
         </Link>
@@ -964,7 +964,7 @@ function NotAuthenticatedState() {
       </p>
       <Link
         href="/sign-in"
-        className="inline-flex min-h-[44px] items-center rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-3 text-sm font-medium text-white shadow-sm"
+        className="inline-flex min-h-[44px] items-center rounded-xl bg-[#B83250] px-6 py-3 text-sm font-medium text-white hover:bg-[#962440] shadow-sm"
       >
         התחבר
       </Link>

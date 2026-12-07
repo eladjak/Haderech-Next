@@ -27,7 +27,7 @@ export default function CoursesError({
         <h1 className="mb-3 text-2xl font-bold text-blue-500 dark:text-white">שגיאה בטעינת הקורסים</h1>
         <p className="mb-8 max-w-md text-blue-500/75 dark:text-zinc-400">לא הצלחנו לטעון את רשימת הקורסים. נסו שוב.</p>
         <div className="flex gap-4">
-          <button type="button" onClick={reset} className="rounded-full bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:brightness-110">
+          <button type="button" onClick={reset} className="rounded-full bg-[#B83250] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition-all hover:bg-[#962440]">
             נסה שוב
           </button>
           <Link href="/" className="rounded-full border border-brand-200 px-6 py-2.5 text-sm font-semibold text-brand-600 transition-colors hover:bg-brand-50 dark:border-brand-100/30 dark:text-brand-400">

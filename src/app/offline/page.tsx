@@ -16,7 +16,7 @@ export default function OfflinePage() {
         </p>
         <button
           onClick={() => window.location.reload()}
-          className="inline-flex h-11 items-center justify-center rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg hover:brightness-110"
+          className="inline-flex h-11 items-center justify-center rounded-xl bg-[#B83250] px-6 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg hover:bg-[#962440]"
         >
           נסה שוב
         </button>

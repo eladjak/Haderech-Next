@@ -228,7 +228,7 @@ export default function ScenarioPage() {
                   type="button"
                   onClick={() => void handleStart()}
                   disabled={isStarting}
-                  className="w-full rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 py-3.5 text-base font-medium text-white shadow-sm transition-all hover:shadow-md hover:brightness-110 disabled:opacity-60"
+                  className="w-full rounded-xl bg-[#B83250] py-3.5 text-base font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] disabled:opacity-60"
                 >
                   {isStarting ? "מתחיל..." : "התחל סשן"}
                 </button>

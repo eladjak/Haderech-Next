@@ -275,7 +275,7 @@ export default function BlogPostPage() {
           </p>
           <Link
             href="/blog"
-            className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110"
+            className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440]"
           >
             חזרה לבלוג
           </Link>

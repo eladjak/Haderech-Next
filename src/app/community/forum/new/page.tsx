@@ -264,7 +264,7 @@ function NewPostForm() {
           // order with no way to find out what is missing. handleSubmit
           // reports the problem instead.
           disabled={loading}
-          className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? (
             <span className="flex items-center gap-2">
@@ -367,7 +367,7 @@ export default function NewPostPage() {
                   כדי לפרסם בפורום נדרשת התחברות לחשבון
                 </p>
                 <SignInButton mode="modal">
-                  <button className="rounded-xl bg-gradient-to-l from-brand-500 to-brand-600 px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:brightness-110">
+                  <button className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#962440]">
                     התחברות
                   </button>
                 </SignInButton>
