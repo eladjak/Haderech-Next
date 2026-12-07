@@ -76,7 +76,7 @@ export function ChatInput({ onSend, isLoading, disabled }: ChatInputProps) {
             onClick={handleSend}
             disabled={!canSend}
             aria-label="שלח הודעה"
-            className="flex-shrink-0 flex h-9 w-9 items-center justify-center rounded-xl bg-[#B83250] text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+            className="flex-shrink-0 flex h-9 w-9 items-center justify-center rounded-xl bg-[#B83250] text-white shadow-sm transition-all hover:shadow-md enabled:hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             {isLoading ? (
               <svg

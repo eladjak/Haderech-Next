@@ -190,7 +190,7 @@ function WelcomeStep({
       <button
         onClick={onNext}
         disabled={isSaving}
-        className="rounded-xl bg-[#B83250] px-8 py-3 text-lg font-semibold text-white hover:bg-[#962440] shadow-md transition-transform duration-200 hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+        className="rounded-xl bg-[#B83250] px-8 py-3 text-lg font-semibold text-white hover:bg-[#962440] shadow-md transition-[transform,background-color] duration-200 hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
       >
         להתחיל
       </button>
@@ -290,7 +290,7 @@ function GoalsStep({
         <button
           onClick={onNext}
           disabled={selected.length === 0}
-          className="flex-1 rounded-xl bg-[#B83250] px-6 py-3 font-semibold text-white hover:bg-[#962440] shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+          className="flex-1 rounded-xl bg-[#B83250] px-6 py-3 font-semibold text-white enabled:hover:bg-[#962440] shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
         >
           המשך
         </button>
@@ -373,7 +373,7 @@ function ExperienceStep({
         <button
           onClick={onNext}
           disabled={!selected}
-          className="flex-1 rounded-xl bg-[#B83250] px-6 py-3 font-semibold text-white hover:bg-[#962440] shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+          className="flex-1 rounded-xl bg-[#B83250] px-6 py-3 font-semibold text-white enabled:hover:bg-[#962440] shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
         >
           המשך
         </button>
@@ -468,7 +468,7 @@ function TopicsStep({
         <button
           onClick={onNext}
           disabled={selected.length === 0 || isSaving}
-          className="flex-1 rounded-xl bg-[#B83250] px-6 py-3 font-semibold text-white hover:bg-[#962440] shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+          className="flex-1 rounded-xl bg-[#B83250] px-6 py-3 font-semibold text-white enabled:hover:bg-[#962440] shadow-md transition-all duration-200 hover:scale-[1.02] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
         >
           {isSaving ? "שומר..." : "לשמור ולהמשיך"}
         </button>

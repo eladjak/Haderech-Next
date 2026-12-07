@@ -232,7 +232,7 @@ function NewTopicModal({
             <button
               type="submit"
               disabled={loading || !title.trim() || !content.trim()}
-              className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440] disabled:opacity-50"
+              className="rounded-xl bg-[#B83250] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all enabled:hover:bg-[#962440] disabled:opacity-50"
             >
               {loading ? "מפרסם..." : "פרסם פוסט"}
             </button>

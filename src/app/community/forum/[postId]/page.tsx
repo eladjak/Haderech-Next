@@ -442,7 +442,7 @@ export default function PostDetailPage() {
                     <button
                       type="submit"
                       disabled={submitting || !replyContent.trim()}
-                      className="rounded-xl bg-[#B83250] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-[#962440] disabled:opacity-50"
+                      className="rounded-xl bg-[#B83250] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all enabled:hover:bg-[#962440] disabled:opacity-50"
                     >
                       {submitting ? "שולח..." : "פרסם תגובה"}
                     </button>

@@ -445,7 +445,7 @@ export default function DialogueScenarioPage() {
             type="button"
             onClick={() => void handleStart()}
             disabled={isStarting}
-            className="w-full rounded-xl bg-[#B83250] py-3.5 text-base font-semibold text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#B83250] py-3.5 text-base font-semibold text-white shadow-sm transition-all hover:shadow-md enabled:hover:bg-[#962440] disabled:opacity-60"
           >
             {isStarting ? "מתחיל..." : "התחל סימולציה"}
           </button>

@@ -264,7 +264,7 @@ export function DialogueScene({
           disabled={
             selectedIndex === null || confirming || isSubmitting
           }
-          className="w-full rounded-xl bg-[#B83250] py-3 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl bg-[#B83250] py-3 text-sm font-semibold text-white shadow-sm transition-all hover:shadow-md enabled:hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {confirming ? "שולח..." : "אשר בחירה"}
         </button>

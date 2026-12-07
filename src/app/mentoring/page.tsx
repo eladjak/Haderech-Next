@@ -319,7 +319,7 @@ function BookingModal({
         <button
           onClick={handleSubmit}
           disabled={!selectedDate || !selectedTime || isSubmitting}
-          className="w-full rounded-xl bg-[#B83250] px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl bg-[#B83250] px-6 py-3 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md enabled:hover:bg-[#962440] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? "שולח..." : "שלחו הזמנה"}
         </button>
