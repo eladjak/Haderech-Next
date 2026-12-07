@@ -21,6 +21,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 const THEME_KEY = "theme";
 const THEME_CHANGE_EVENT = "haderech-theme-change";
+let fallbackTheme: Theme | null = null;
 
 function getThemeSnapshot(): Theme {
   if (typeof window === "undefined") return "light";
@@ -28,8 +29,9 @@ function getThemeSnapshot(): Theme {
     const stored = window.localStorage.getItem(THEME_KEY);
     if (stored === "dark" || stored === "light") return stored;
   } catch {
-    // localStorage may be unavailable; fall back to OS preference.
+    // Use the in-memory choice when storage is unavailable.
   }
+  if (fallbackTheme) return fallbackTheme;
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
@@ -73,6 +75,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const nextTheme: Theme = getThemeSnapshot() === "light" ? "dark" : "light";
+    fallbackTheme = nextTheme;
     try {
       window.localStorage.setItem(THEME_KEY, nextTheme);
     } catch {
