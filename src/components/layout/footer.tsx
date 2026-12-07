@@ -27,7 +27,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--footer-bg)] text-[var(--footer-fg)]/90">
+    <footer className="bg-[var(--footer-bg)] text-[var(--footer-fg)]/90 [&_a]:min-h-11 [&_a]:inline-flex [&_a]:items-center">
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
@@ -143,11 +143,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:hello@omanut-hakesher.co.il"
+                  href="mailto:omanut-hakesher@eladjak.com"
                   dir="ltr"
                   className="inline-block transition-colors hover:text-primary-light"
                 >
-                  hello@omanut-hakesher.co.il
+                  omanut-hakesher@eladjak.com
                 </a>
               </li>
             </ul>

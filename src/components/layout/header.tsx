@@ -7,8 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   SignInButton,
   SignUpButton,
-  SignedIn,
-  SignedOut,
+  Show,
   UserButton,
 } from "@clerk/nextjs";
 import { NotificationBell } from "@/components/notifications/notification-bell";
@@ -19,12 +18,12 @@ import { CROSS_LINKS } from "@/lib/links";
 
 function SignedInContent({ children }: { children: React.ReactNode }) {
   if (DEMO_MODE) return <>{children}</>;
-  return <SignedIn>{children}</SignedIn>;
+  return <Show when="signed-in">{children}</Show>;
 }
 
 function SignedOutContent({ children }: { children: React.ReactNode }) {
   if (DEMO_MODE) return null;
-  return <SignedOut>{children}</SignedOut>;
+  return <Show when="signed-out">{children}</Show>;
 }
 
 export function Header() {
