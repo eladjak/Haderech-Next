@@ -1,3 +1,4 @@
+import { courseCompletion } from "./lib/courseCompletion";
 import { query, type QueryCtx } from "./_generated/server";
 import { averagePassedQuizScore } from "./lib/quizAssessmentPolicy";
 
@@ -59,14 +60,12 @@ export const getDetailedProgress = query({
         .withIndex("by_course", (q) => q.eq("courseId", course._id))
         .collect();
 
-      const publishedLessons = lessons.filter((lesson) => lesson.published);
+      const publishedLessons = lessons.filter((lesson) => lesson.published && lesson.completionAffectsProgress !== false);
       const courseProgress = allProgress.filter(
         (progressEntry) => progressEntry.courseId === course._id
       );
 
-      const completedLessons = courseProgress.filter(
-        (progressEntry) => progressEntry.completed
-      ).length;
+      const { completed: completedLessons, percent } = courseCompletion(publishedLessons, courseProgress);
       const totalWatchSeconds = courseProgress.reduce(
         (sum, progressEntry) => sum + (progressEntry.watchTimeSeconds || 0),
         0
@@ -85,11 +84,6 @@ export const getDetailedProgress = query({
         (attempt) => attempt.courseId === course._id
       );
       const avgQuizScore = averagePassedQuizScore(courseQuizAttempts);
-
-      const percent =
-        publishedLessons.length > 0
-          ? Math.round((completedLessons / publishedLessons.length) * 100)
-          : 0;
 
       // Next lesson to continue
       const completedIds = new Set(

@@ -1,3 +1,4 @@
+import { courseCompletion } from "./lib/courseCompletion";
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import {
@@ -53,7 +54,7 @@ export const generateCertificate = mutation({
       .withIndex("by_course", (q) => q.eq("courseId", args.courseId))
       .collect();
 
-    const publishedLessons = lessons.filter((l) => l.published);
+    const publishedLessons = lessons.filter((l) => l.published && l.completionAffectsProgress !== false);
     if (publishedLessons.length === 0) {
       throw new Error("לקורס אין שיעורים");
     }
@@ -65,10 +66,7 @@ export const generateCertificate = mutation({
       )
       .collect();
 
-    const completedCount = progressEntries.filter((p) => p.completed).length;
-    const completionPercent = Math.round(
-      (completedCount / publishedLessons.length) * 100
-    );
+    const { percent: completionPercent } = courseCompletion(publishedLessons, progressEntries);
 
     if (completionPercent < 80) {
       throw new Error(
@@ -165,7 +163,7 @@ export const issue = mutation({
       .withIndex("by_course", (q) => q.eq("courseId", args.courseId))
       .collect();
 
-    const publishedLessons = lessons.filter((l) => l.published);
+    const publishedLessons = lessons.filter((l) => l.published && l.completionAffectsProgress !== false);
     if (publishedLessons.length === 0) {
       throw new Error("Course has no lessons");
     }
@@ -177,10 +175,7 @@ export const issue = mutation({
       )
       .collect();
 
-    const completedCount = progressEntries.filter((p) => p.completed).length;
-    const completionPercent = Math.round(
-      (completedCount / publishedLessons.length) * 100
-    );
+    const { percent: completionPercent } = courseCompletion(publishedLessons, progressEntries);
 
     if (completionPercent < 80) {
       throw new Error(
