@@ -186,7 +186,7 @@ export function Header() {
             <SignUpButton mode="modal">
               <button
                 type="button"
-                className="hidden min-h-[44px] items-center rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-brand-600 active:scale-[0.97] lg:inline-flex"
+                className="hidden min-h-[44px] items-center rounded-full bg-[#B83250] px-5 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-[#962440] active:scale-[0.97] lg:inline-flex"
               >
                 הרשמה חינמית
               </button>
@@ -206,7 +206,7 @@ export function Header() {
             )}
             <Link
               href="/dashboard"
-              className="hidden min-h-[44px] items-center rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-brand-600 active:scale-[0.97] lg:inline-flex"
+              className="hidden min-h-[44px] items-center rounded-full bg-[#B83250] px-5 py-2 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all hover:bg-[#962440] active:scale-[0.97] lg:inline-flex"
             >
               המשך לימוד
             </Link>
@@ -335,7 +335,7 @@ export function Header() {
               <SignUpButton mode="modal">
                 <button
                   type="button"
-                  className="min-h-[44px] flex-1 rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-600"
+                  className="min-h-[44px] flex-1 rounded-full bg-[#B83250] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#962440]"
                 >
                   הרשמה
                 </button>
@@ -347,7 +347,7 @@ export function Header() {
               <Link
                 href="/dashboard"
                 onClick={closeMobileMenu}
-                className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-600"
+                className="flex min-h-[44px] w-full items-center justify-center rounded-full bg-[#B83250] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#962440]"
               >
                 המשך לימוד
               </Link>

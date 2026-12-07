@@ -121,7 +121,7 @@ export default function CoursesPage() {
               aria-pressed={selectedCategory === "all" && selectedLevel === "all"}
               className={`min-h-[44px] rounded-full px-5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
                 selectedCategory === "all" && selectedLevel === "all"
-                  ? "bg-brand-500 text-white shadow-sm shadow-primary/20"
+                  ? "bg-[#B83250] text-white shadow-sm shadow-primary/20"
                   : "border border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-muted"
               }`}
             >
@@ -137,7 +137,7 @@ export default function CoursesPage() {
                 aria-pressed={selectedCategory === cat}
                 className={`min-h-[44px] rounded-full px-5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] ${
                   selectedCategory === cat
-                    ? "bg-brand-500 text-white shadow-sm shadow-primary/20"
+                    ? "bg-[#B83250] text-white shadow-sm shadow-primary/20"
                     : "border border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-muted"
                 }`}
               >

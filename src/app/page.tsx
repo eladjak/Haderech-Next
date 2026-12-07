@@ -86,7 +86,7 @@ export default function Home() {
             >
               <Link
                 href="/courses"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-brand-500 px-9 py-3 text-base font-semibold text-white shadow-lg shadow-black/20 transition-all hover:bg-brand-600 active:scale-[0.97]"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#B83250] px-9 py-3 text-base font-semibold text-white shadow-lg shadow-black/20 transition-all hover:bg-[#962440] active:scale-[0.97]"
               >
                 התחילו את המסע
                 <svg

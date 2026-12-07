@@ -1,15 +1,20 @@
 // Single source of truth for cross-site URLs across the Omanut HaKesher ecosystem.
 // Update here ONLY — never inline domain strings in JSX.
+function siteUrl(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim().replace(/\/+$/, "");
+  if (!trimmed) return fallback;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" ? trimmed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export const SITES = {
-  main:
-    process.env.NEXT_PUBLIC_MAIN_SITE_URL ??
-    "https://omanut-hakesher-website.vercel.app",
-  book:
-    process.env.NEXT_PUBLIC_BOOK_SITE_URL ??
-    "https://omanut-hakesher-book-site.vercel.app",
-  course:
-    process.env.NEXT_PUBLIC_COURSE_SITE_URL ??
-    "https://haderech-next.vercel.app",
+  main: siteUrl(process.env.NEXT_PUBLIC_MAIN_SITE_URL, "https://omanut-hakesher-website.vercel.app"),
+  book: siteUrl(process.env.NEXT_PUBLIC_BOOK_SITE_URL, "https://omanut-hakesher-book-site.vercel.app"),
+  course: siteUrl(process.env.NEXT_PUBLIC_COURSE_SITE_URL, "https://haderech-next.vercel.app"),
 } as const;
 
 export const CROSS_LINKS = {
