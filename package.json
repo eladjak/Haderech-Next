@@ -26,7 +26,7 @@
     "convex": "^1.31.7",
     "framer-motion": "^12.35.0",
     "lucide-react": "^0.577.0",
-    "next": "16.3.0",
+    "next": "16.4.6",
     "next-sanity": "13.3.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -51,15 +51,17 @@
     "vitest": "^4.0.18"
   },
   "overrides": {
-    "tar": "7.5.22",
+    "tar": "8.2.3",
     "@sanity/runtime-cli": {
-      "adm-zip": "0.6.0"
+      "adm-zip": "0.7.2"
     },
     "@vercel/frameworks": {
-      "js-yaml": "3.15.1"
+      "js-yaml": "3.15.3"
     },
     "typeid-js": {
       "uuid": "11.1.1"
-    }
+    },
+    "smol-toml": "1.9.1",
+    "eslint-plugin-react-hooks": "7.0.1"
   }
 }
