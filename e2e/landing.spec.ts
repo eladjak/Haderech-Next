@@ -16,7 +16,7 @@ test.describe("Landing Page", () => {
     const heading = hero.getByRole("heading", { level: 1 });
     await expect(heading).toBeVisible();
     await expect(heading).toContainText("הדרך שלך");
-    await expect(heading).toContainText("לזוגיות שאתה ראוי לה");
+    await expect(heading).toContainText("לזוגיות שמתאימה לך");
 
     const description = hero.getByText(/תוכנית "הדרך" של אומנות הקשר/).first();
     await expect(description).toBeVisible();
@@ -88,7 +88,7 @@ test.describe("Landing Page", () => {
   test("should display the footer", async ({ page }) => {
     const footer = page.locator("footer");
     await expect(footer).toBeVisible();
-    await expect(footer).toContainText("הדרך - אומנות הקשר");
+    await expect(footer).toContainText("אומנות הקשר · הדרך");
     await expect(footer).toContainText("כל הזכויות שמורות");
   });
 
