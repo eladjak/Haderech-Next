@@ -108,7 +108,7 @@ test.describe("Navigation", () => {
     await expect(footer.locator('a[href="/dashboard"]')).toBeVisible();
 
     // Resource and information links currently exposed in the footer
-    await expect(footer.locator('a[href="/resources"]')).toBeVisible();
+    await expect(footer.locator('a[href="/course-safety"]').first()).toBeVisible();
 
     // Info links
     await expect(footer.locator('a[href="/about"]')).toBeVisible();

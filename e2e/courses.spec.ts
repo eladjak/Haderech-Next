@@ -17,7 +17,7 @@ test.describe("Courses Page", () => {
 
   test("should display the page description", async ({ page }) => {
     const description = page.locator(
-      "text=קורסים מקצועיים בתחום התקשורת הזוגית והאישית",
+      "text=תוכניות למידה ותרגול בתקשורת, היכרות ובחירה בקשר",
     );
     await expect(description).toBeVisible();
   });
@@ -25,7 +25,7 @@ test.describe("Courses Page", () => {
   test("should have a search input", async ({ page }) => {
     const searchInput = page.locator('input[aria-label="חיפוש קורסים"]');
     await expect(searchInput).toBeVisible();
-    await expect(searchInput).toHaveAttribute("placeholder", "חפש קורס...");
+    await expect(searchInput).toHaveAttribute("placeholder", "חפשו קורס לפי נושא או שם...");
   });
 
   test("should allow typing in the search field", async ({ page }) => {

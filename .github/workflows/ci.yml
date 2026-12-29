@@ -83,7 +83,8 @@ jobs:
 
   e2e:
     name: Browser E2E & Accessibility
-    runs-on: ubuntu-latest
+    # Playwright 1.58 cannot install Chromium on the newest runner image.
+    runs-on: ubuntu-24.04
     env:
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.E2E_CLERK_PUBLISHABLE_KEY }}
       CLERK_SECRET_KEY: ${{ secrets.E2E_CLERK_SECRET_KEY }}
