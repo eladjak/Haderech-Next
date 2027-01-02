@@ -244,8 +244,13 @@ export const getContinueLearning = query({
 
     const chosen = inProgress.length > 0 ? inProgress[0] : notStarted[0];
     if (!chosen) return null;
-    const { hasActivity: _hasActivity, ...publicResult } = chosen;
-    return publicResult;
+    return {
+      courseId: chosen.courseId,
+      courseName: chosen.courseName,
+      lastLesson: chosen.lastLesson,
+      progressPercent: chosen.progressPercent,
+      lastActivity: chosen.lastActivity,
+    };
   },
 });
 

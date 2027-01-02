@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Id } from "../../convex/_generated/dataModel";
 
 const saveNoteMock = vi.fn(async () => "note_1");
-const useQueryMock = vi.fn(() => null as { content: string } | null);
+const useQueryMock = vi.fn<(...args: unknown[]) => { content: string } | null>(
+  () => null
+);
 
 vi.mock("convex/react", () => ({
   useQuery: (...args: unknown[]) => useQueryMock(...args),

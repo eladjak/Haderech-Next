@@ -437,7 +437,7 @@ function LearnContent() {
               <div className="mb-8">
                 <VideoPlayer
                   videoUrl={activeLesson.videoUrl}
-                  lessonId={activeLessonId}
+                  lessonId={activeLesson._id}
                   courseId={courseId}
                   userId={convexUser?._id ?? null}
                   initialProgress={lessonProgress?.progressPercent}
@@ -505,7 +505,7 @@ function LearnContent() {
             {convexUser && activeLessonId && (
               <LessonNotes
                 key={activeLessonId}
-                lessonId={activeLessonId}
+                lessonId={activeLesson._id}
                 courseId={courseId}
                 userId={convexUser._id}
               />
@@ -514,7 +514,7 @@ function LearnContent() {
             {/* Smart Advisor — context-aware, lesson-synced */}
             {activeLessonId && (
               <LessonAdvisor
-                lessonId={activeLessonId}
+                lessonId={activeLesson._id}
                 userId={convexUser?._id}
               />
             )}

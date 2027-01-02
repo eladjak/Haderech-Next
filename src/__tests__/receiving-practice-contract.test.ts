@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { computeCourseCompletion } from "../../convex/lib/courseProgressPolicy";
 import { describe, expect, it } from "vitest";
 
 const read = (relative: string) =>
@@ -25,7 +26,16 @@ describe("Week 5 receiving practice projection", () => {
     expect(seed).toContain("personalDisclosureRequired: false");
     expect(seed).toContain("relationshipOrPartnerRequired: false");
     expect(progress).toContain("OPTIONAL_PRACTICE_DOES_NOT_AFFECT_PROGRESS");
-    expect(progress).toContain("lesson.completionAffectsProgress !== false");
+    // The rule moved to one shared calculation; here it is checked by running it.
+    expect(progress).toContain("computeCourseCompletion(lessons, progress)");
+    const core = { _id: "core", published: true };
+    const optional = {
+      _id: "optional",
+      published: true,
+      completionAffectsProgress: false,
+    };
+    const done = [{ lessonId: "core", completed: true }];
+    expect(computeCourseCompletion([core, optional], done).percent).toBe(100);
   });
 
   it("shows fictional, private-written and skip choices without persistence", () => {
