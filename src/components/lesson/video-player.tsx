@@ -173,6 +173,11 @@ export function VideoPlayer({
       ) {
         return;
       }
+      // The saved position arrived after the learner already started or moved: leave them where they are.
+      if (video.currentTime > 1) {
+        hasResumedRef.current = true;
+        return;
+      }
       const resumeTime = (initialProgress / 100) * video.duration;
       video.currentTime = resumeTime;
       setCurrentTime(resumeTime);

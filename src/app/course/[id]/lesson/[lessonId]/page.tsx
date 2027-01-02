@@ -292,6 +292,7 @@ export default function LessonPage() {
                 />
               ) : (
                 <VideoPlayer
+                  key={lessonId}
                   videoUrl={lesson.videoUrl}
                   lessonId={lessonId}
                   courseId={courseId}

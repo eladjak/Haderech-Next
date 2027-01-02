@@ -47,4 +47,27 @@ describe("Review 04: VideoPlayer resumes even when loadedmetadata fires before i
 
     expect(video.currentTime).toBe(90);
   });
+
+  it("does not move a learner who already started or sought before the saved position arrived", () => {
+    const player = (progress?: number) => (
+      <VideoPlayer
+        videoUrl="https://example.com/lesson.mp4"
+        lessonId={"lesson_1" as Id<"lessons">}
+        courseId={"course_1" as Id<"courses">}
+        initialProgress={progress}
+      />
+    );
+    const { container, rerender } = render(player());
+    const video = container.querySelector("video") as HTMLVideoElement;
+    Object.defineProperty(video, "duration", {
+      configurable: true,
+      value: 200,
+    });
+    fireEvent.loadedMetadata(video);
+    video.currentTime = 30;
+
+    rerender(player(45));
+
+    expect(video.currentTime).toBe(30);
+  });
 });

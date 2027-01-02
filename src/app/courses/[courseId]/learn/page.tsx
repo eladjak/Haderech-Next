@@ -436,6 +436,7 @@ function LearnContent() {
             {activeLesson.videoUrl && (
               <div className="mb-8">
                 <VideoPlayer
+                  key={activeLesson._id}
                   videoUrl={activeLesson.videoUrl}
                   lessonId={activeLesson._id}
                   courseId={courseId}
