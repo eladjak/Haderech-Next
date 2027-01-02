@@ -2,6 +2,7 @@ import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import { requireCommunityAccess } from "./lib/communityAccessGuard";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 import { blockedUserIdsFor } from "./lib/communityModerationData";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -120,7 +121,7 @@ export const listPosts = query({
         } | null;
         return {
           ...post,
-          authorName: u?.name ?? u?.email ?? "משתמש",
+          authorName: safePublicDisplayName(u?.name, "משתמש"),
           authorImage: u?.imageUrl ?? null,
         };
         })
@@ -153,7 +154,7 @@ export const getPost = query({
 
     return {
       ...post,
-      authorName: author?.name ?? author?.email ?? "משתמש",
+      authorName: safePublicDisplayName(author?.name, "משתמש"),
       authorImage: author?.imageUrl ?? null,
     };
   },
@@ -278,7 +279,7 @@ export const listReplies = query({
         } | null;
         return {
           ...reply,
-          authorName: u?.name ?? u?.email ?? "משתמש",
+          authorName: safePublicDisplayName(u?.name, "משתמש"),
           authorImage: u?.imageUrl ?? null,
         };
         })

@@ -98,25 +98,28 @@ export const globalSearch = query({
       }));
 
     // ── Search Lessons ──────────────────────────────────────────────────────
+    const publishedCourseById = new Map(
+      allCourses.map((course) => [course._id, course])
+    );
     const allLessons = await ctx.db.query("lessons").collect();
-    const publishedLessons = allLessons.filter((l) => l.published);
+    const publishedLessons = allLessons.filter(
+      (l) => l.published && publishedCourseById.has(l.courseId)
+    );
 
     const matchedLessons = publishedLessons
       .filter((l) => l.title.toLowerCase().includes(searchTerm))
       .slice(0, 5);
 
     // Enrich lessons with course names
-    const lessonsWithCourse = await Promise.all(
-      matchedLessons.map(async (l) => {
-        const course = await ctx.db.get(l.courseId);
-        return {
-          _id: l._id,
-          title: l.title,
-          courseId: l.courseId,
-          courseName: course?.title ?? "",
-        };
-      })
-    );
+    const lessonsWithCourse = matchedLessons.map((l) => {
+      const course = publishedCourseById.get(l.courseId);
+      return {
+        _id: l._id,
+        title: l.title,
+        courseId: l.courseId,
+        courseName: course?.title ?? "",
+      };
+    });
 
     // ── Search Blog Posts ───────────────────────────────────────────────────
     const allPosts = await ctx.db

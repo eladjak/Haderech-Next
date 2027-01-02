@@ -5,6 +5,7 @@ import {
   requireCommunityAccess,
 } from "./lib/communityAccessGuard";
 import { blockedUserIdsFor } from "./lib/communityModerationData";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 
 // Learner-safe availability DTO. It deliberately exposes no role, entitlement
 // basis, issuer, order reference, or admin detail.
@@ -64,7 +65,7 @@ export const listTopics = query({
         const u = user as { name?: string; email?: string; imageUrl?: string } | null;
         return {
           ...topic,
-          authorName: u?.name ?? u?.email ?? "משתמש",
+          authorName: safePublicDisplayName(u?.name, "משתמש"),
           authorImage: u?.imageUrl ?? null,
         };
         })
@@ -106,7 +107,7 @@ export const getTopic = query({
         const u = userRaw as { name?: string; email?: string; imageUrl?: string } | null;
         return {
           ...reply,
-          authorName: u?.name ?? u?.email ?? "משתמש",
+          authorName: safePublicDisplayName(u?.name, "משתמש"),
           authorImage: u?.imageUrl ?? null,
         };
         })
@@ -114,7 +115,7 @@ export const getTopic = query({
 
     return {
       ...topic,
-      authorName: author?.name ?? author?.email ?? "משתמש",
+      authorName: safePublicDisplayName(author?.name, "משתמש"),
       authorImage: author?.imageUrl ?? null,
       replies: enrichedReplies,
     };

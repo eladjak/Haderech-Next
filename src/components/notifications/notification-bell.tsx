@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import { useQuery, useMutation } from "convex/react";
@@ -35,10 +35,12 @@ export function NotificationBell() {
   const markAllAsRead = useMutation(api.notifications.markAllAsRead);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [referenceTime] = useState(Date.now);
+  const [referenceTime, setReferenceTime] = useState(Date.now);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
 
-  // Close dropdown on outside click
+  // Close dropdown on outside click or Escape key
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -48,9 +50,19 @@ export function NotificationBell() {
         setIsOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
 
   const handleMarkAllRead = useCallback(async () => {
     if (!userId) return;
@@ -60,7 +72,7 @@ export function NotificationBell() {
   const handleNotificationClick = useCallback(
     async (notificationId: Id<"notifications">, link?: string) => {
       await markAsRead({ id: notificationId });
-      if (link) {
+      if (link && link.startsWith("/") && !link.startsWith("//")) {
         window.location.href = link;
       }
     },
@@ -83,9 +95,19 @@ export function NotificationBell() {
   return (
     <div className="relative" ref={dropdownRef}>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={() => {
+          setIsOpen((prev) => {
+            const next = !prev;
+            if (next) setReferenceTime(Date.now());
+            return next;
+          });
+        }}
         className="relative min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg p-2 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        aria-haspopup="true"
         aria-label={`התראות${unreadCount ? ` (${unreadCount} חדשות)` : ""}`}
       >
         <svg
@@ -110,7 +132,7 @@ export function NotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-80 rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
+        <div id={panelId} className="absolute left-0 top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-700">
             <h3 className="text-sm font-bold text-zinc-900 dark:text-white">

@@ -1,6 +1,7 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import { requireAdmin } from "./lib/authGuard";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 import { assertSeedAllowed } from "./lib/seedGuard";
 
 // ─── Category Type ──────────────────────────────────────────────────────────
@@ -47,7 +48,7 @@ export const listPublished = query({
         } | null;
         return {
           ...post,
-          authorName: u?.name ?? u?.email ?? "צוות הדרך",
+          authorName: safePublicDisplayName(u?.name, "צוות הדרך"),
           authorImage: u?.imageUrl ?? null,
         };
       })
@@ -77,7 +78,7 @@ export const getBySlug = query({
 
     return {
       ...post,
-      authorName: u?.name ?? u?.email ?? "צוות הדרך",
+      authorName: safePublicDisplayName(u?.name, "צוות הדרך"),
       authorImage: u?.imageUrl ?? null,
     };
   },
@@ -105,7 +106,7 @@ export const listRecent = query({
         } | null;
         return {
           ...post,
-          authorName: u?.name ?? u?.email ?? "צוות הדרך",
+          authorName: safePublicDisplayName(u?.name, "צוות הדרך"),
           authorImage: u?.imageUrl ?? null,
         };
       })
@@ -137,7 +138,7 @@ export const listAll = query({
         } | null;
         return {
           ...post,
-          authorName: u?.name ?? u?.email ?? "צוות הדרך",
+          authorName: safePublicDisplayName(u?.name, "צוות הדרך"),
           authorImage: u?.imageUrl ?? null,
         };
       })

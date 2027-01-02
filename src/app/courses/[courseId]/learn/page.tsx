@@ -36,9 +36,13 @@ function LearnContent() {
     id: courseId,
   });
 
+  const firstPublishedLessonId =
+    courseWithLessons?.lessons.find((l) => l.published)?._id ?? null;
+  const activeLessonId = lessonId ?? firstPublishedLessonId;
+
   const currentLesson = useQuery(
     api.lessons.getById,
-    lessonId ? { id: lessonId } : "skip"
+    activeLessonId ? { id: activeLessonId } : "skip"
   );
 
   // Get user from Convex
@@ -56,13 +60,13 @@ function LearnContent() {
   // Lesson progress for video resume
   const lessonProgress = useQuery(
     api.progress.getLessonProgress,
-    lessonId ? { lessonId } : "skip"
+    activeLessonId ? { lessonId: activeLessonId } : "skip"
   );
 
   // Quiz for current lesson
   const quiz = useQuery(
     api.quizzes.getByLesson,
-    lessonId ? { lessonId } : "skip"
+    activeLessonId ? { lessonId: activeLessonId } : "skip"
   );
 
   const quizQuestions = useQuery(
@@ -106,13 +110,17 @@ function LearnContent() {
   // previous lesson (visually to the right in RTL), ArrowLeft to the next.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
+          target.tagName === "SELECT" ||
+          target.isContentEditable ||
+          target.closest(
+            'button, a, video, audio, [role="slider"], [role="radio"], [role="radiogroup"], [role="listbox"], [role="menu"], [role="tablist"]'
+          ))
       ) {
         return;
       }
@@ -172,12 +180,11 @@ function LearnContent() {
       ? Math.round((completedCount / progressLessons.length) * 100)
       : 0;
 
-  // Default to first lesson if none selected
-  const activeLessonId = lessonId ?? publishedLessons[0]?._id ?? null;
+  // Use the full lesson from lessons.getById once loaded; fall back to summary while loading
   const activeLesson =
-    activeLessonId === lessonId
-      ? currentLesson
-      : publishedLessons.find((l) => l._id === activeLessonId) ?? null;
+    currentLesson ??
+    publishedLessons.find((l) => l._id === activeLessonId) ??
+    null;
 
   const currentIndex = publishedLessons.findIndex(
     (l) => l._id === activeLessonId
@@ -496,6 +503,7 @@ function LearnContent() {
             {/* Notes (self-managing collapsible) */}
             {convexUser && activeLessonId && (
               <LessonNotes
+                key={activeLessonId}
                 lessonId={activeLessonId}
                 courseId={courseId}
                 userId={convexUser._id}
@@ -515,6 +523,7 @@ function LearnContent() {
               quiz && quizQuestions && quizQuestions.length > 0 && (
               <div className="mb-8">
                 <QuizPlayer
+                  key={quiz._id}
                   quizTitle={quiz.title}
                   questions={quizQuestions}
                   passingScore={quiz.passingScore}

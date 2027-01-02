@@ -1,4 +1,7 @@
 import { query, type QueryCtx } from "./_generated/server";
+import { requireCourseContentAccess } from "./lib/authGuard";
+import { computeCourseCompletion } from "./lib/courseProgressPolicy";
+import { getIsraelDayOfWeek } from "./lib/israelDate";
 
 // ==========================================
 // Student Analytics - Phase 39
@@ -80,13 +83,13 @@ export const getStudentOverview = query({
     const weeklyActivity: Record<string, number> = {};
     for (let i = 0; i < 7; i++) {
       const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
-      const day = dayNames[date.getDay()] ?? "";
+      const day = dayNames[getIsraelDayOfWeek(date)] ?? "";
       weeklyActivity[day] = 0;
     }
     for (const p of progress) {
       if (p.lastWatchedAt > weekAgo) {
         const date = new Date(p.lastWatchedAt);
-        const day = dayNames[date.getDay()] ?? "";
+        const day = dayNames[getIsraelDayOfWeek(date)] ?? "";
         if (weeklyActivity[day] !== undefined) {
           weeklyActivity[day]++;
         }
@@ -169,8 +172,13 @@ export const getContinueLearning = query({
     const candidates = [];
 
     for (const enrollment of enrollments) {
+      try {
+        await requireCourseContentAccess(ctx, enrollment.courseId);
+      } catch {
+        continue;
+      }
       const course = await ctx.db.get(enrollment.courseId);
-      if (!course) continue;
+      if (!course || (!course.published && user.role !== "admin")) continue;
 
       const lessons = await ctx.db
         .query("lessons")
@@ -180,9 +188,6 @@ export const getContinueLearning = query({
         .order("asc")
         .collect();
 
-      const publishedLessons = lessons.filter((lesson) => lesson.published);
-      if (publishedLessons.length === 0) continue;
-
       const progress = await ctx.db
         .query("progress")
         .withIndex("by_user_course", (q) =>
@@ -190,20 +195,16 @@ export const getContinueLearning = query({
         )
         .collect();
 
-      const completedIds = new Set(
-        progress
-          .filter((progressEntry) => progressEntry.completed)
-          .map((progressEntry) => progressEntry.lessonId)
-      );
-
-      const completedCount = completedIds.size;
-      const percent =
-        publishedLessons.length > 0
-          ? Math.round((completedCount / publishedLessons.length) * 100)
-          : 0;
+      const {
+        coreLessons: publishedLessons,
+        completedCoreIds: completedIds,
+        percent,
+        hasActivity,
+      } = computeCourseCompletion(lessons, progress);
+      if (publishedLessons.length === 0) continue;
 
       // Skip fully completed courses
-      if (percent === 100) continue;
+      if (percent >= 100) continue;
 
       const nextLesson = publishedLessons.find(
         (lesson) => !completedIds.has(lesson._id)
@@ -226,21 +227,25 @@ export const getContinueLearning = query({
         },
         progressPercent: percent,
         lastActivity,
+        hasActivity,
       });
     }
 
     if (candidates.length === 0) return null;
 
-    // Prefer in-progress over not-started, then most recent activity
+    // Prefer courses with any watch/completion activity over untouched enrollments
     const inProgress = candidates
-      .filter((c) => c.progressPercent > 0)
+      .filter((c) => c.progressPercent > 0 || c.hasActivity)
       .sort((a, b) => b.lastActivity - a.lastActivity);
 
     const notStarted = candidates
-      .filter((c) => c.progressPercent === 0)
+      .filter((c) => c.progressPercent === 0 && !c.hasActivity)
       .sort((a, b) => b.lastActivity - a.lastActivity);
 
-    return inProgress.length > 0 ? inProgress[0] : notStarted[0];
+    const chosen = inProgress.length > 0 ? inProgress[0] : notStarted[0];
+    if (!chosen) return null;
+    const { hasActivity: _hasActivity, ...publicResult } = chosen;
+    return publicResult;
   },
 });
 

@@ -28,7 +28,7 @@ export function formatCommentTime(timestamp: number, now?: number): string {
     const weeks = Math.floor(days / 7);
     return `לפני ${weeks} שבועות`;
   }
-  return new Date(timestamp).toLocaleDateString("he-IL");
+  return new Date(timestamp).toLocaleDateString("he-IL", { timeZone: "Asia/Jerusalem" });
 }
 
 /** Validate comment content */

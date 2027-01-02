@@ -8,7 +8,8 @@ export const getById = query({
   handler: async (ctx, args) => {
     const lesson = await ctx.db.get(args.id);
     if (!lesson) return null;
-    await requireCourseContentAccess(ctx, lesson.courseId);
+    const user = await requireCourseContentAccess(ctx, lesson.courseId);
+    if (!lesson.published && user.role !== "admin") return null;
     return lesson;
   },
 });
@@ -17,12 +18,15 @@ export const getById = query({
 export const listByCourse = query({
   args: { courseId: v.id("courses") },
   handler: async (ctx, args) => {
-    await requireCourseContentAccess(ctx, args.courseId);
-    return await ctx.db
+    const user = await requireCourseContentAccess(ctx, args.courseId);
+    const lessons = await ctx.db
       .query("lessons")
       .withIndex("by_course_order", (q) => q.eq("courseId", args.courseId))
       .order("asc")
       .collect();
+    return user.role === "admin"
+      ? lessons
+      : lessons.filter((lesson) => lesson.published);
   },
 });
 

@@ -1,5 +1,7 @@
 import { query, type QueryCtx } from "./_generated/server";
 import { averagePassedQuizScore } from "./lib/quizAssessmentPolicy";
+import { computeCourseCompletion } from "./lib/courseProgressPolicy";
+import { getIsraelDateKey, shiftDateKey } from "./lib/israelDate";
 
 // ==========================================
 // Student Progress - Phase 65
@@ -59,14 +61,17 @@ export const getDetailedProgress = query({
         .withIndex("by_course", (q) => q.eq("courseId", course._id))
         .collect();
 
-      const publishedLessons = lessons.filter((lesson) => lesson.published);
       const courseProgress = allProgress.filter(
         (progressEntry) => progressEntry.courseId === course._id
       );
+      const {
+        coreLessons: publishedLessons,
+        completedCoreIds: completedIds,
+        totalLessons,
+        completedLessons,
+        percent,
+      } = computeCourseCompletion(lessons, courseProgress);
 
-      const completedLessons = courseProgress.filter(
-        (progressEntry) => progressEntry.completed
-      ).length;
       const totalWatchSeconds = courseProgress.reduce(
         (sum, progressEntry) => sum + (progressEntry.watchTimeSeconds || 0),
         0
@@ -86,18 +91,8 @@ export const getDetailedProgress = query({
       );
       const avgQuizScore = averagePassedQuizScore(courseQuizAttempts);
 
-      const percent =
-        publishedLessons.length > 0
-          ? Math.round((completedLessons / publishedLessons.length) * 100)
-          : 0;
-
       // Next lesson to continue
-      const completedIds = new Set(
-        courseProgress
-          .filter((progressEntry) => progressEntry.completed)
-          .map((progressEntry) => progressEntry.lessonId)
-      );
-      const nextLesson = publishedLessons
+      const nextLesson = [...publishedLessons]
         .sort((a, b) => a.order - b.order)
         .find((lesson) => !completedIds.has(lesson._id));
 
@@ -107,7 +102,7 @@ export const getDetailedProgress = query({
         imageUrl: course.imageUrl ?? null,
         category: course.category ?? null,
         level: course.level ?? null,
-        totalLessons: publishedLessons.length,
+        totalLessons,
         completedLessons,
         percent,
         watchTimeSeconds: totalWatchSeconds,
@@ -140,21 +135,15 @@ export const getLearningStreak = query({
       .withIndex("by_user", (q) => q.eq("userId", user._id))
       .collect();
 
-    // Build a set of all active days (YYYY-MM-DD strings)
+    // Build a set of all active days (YYYY-MM-DD strings in Asia/Jerusalem)
     const allActiveDays = new Set<string>();
     for (const p of allProgress) {
-      const date = new Date(p.lastWatchedAt);
-      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-      allActiveDays.add(key);
+      allActiveDays.add(getIsraelDateKey(p.lastWatchedAt));
     }
 
-    // Calculate current streak
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-    const yesterday = new Date(today.getTime() - 86400000);
-    const yesterdayKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+    // Calculate current streak in Asia/Jerusalem
+    const todayKey = getIsraelDateKey();
+    const yesterdayKey = shiftDateKey(todayKey, -1);
 
     let currentStreak = 0;
     const isActiveToday = allActiveDays.has(todayKey);
@@ -162,10 +151,9 @@ export const getLearningStreak = query({
 
     if (isActiveToday || isActiveYesterday) {
       currentStreak = 1;
-      const startDate = isActiveToday ? today : yesterday;
+      const startKey = isActiveToday ? todayKey : yesterdayKey;
       for (let i = 1; i <= 365; i++) {
-        const prevDate = new Date(startDate.getTime() - 86400000 * i);
-        const prevKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, "0")}-${String(prevDate.getDate()).padStart(2, "0")}`;
+        const prevKey = shiftDateKey(startKey, -i);
         if (allActiveDays.has(prevKey)) {
           currentStreak++;
         } else {
@@ -199,11 +187,10 @@ export const getLearningStreak = query({
     }
     longestStreak = Math.max(longestStreak, tempStreak);
 
-    // Last 30 days activity map (day key -> boolean)
+    // Last 30 days activity map (day key -> boolean, Asia/Jerusalem)
     const last30Days: { date: string; active: boolean; isToday: boolean }[] = [];
     for (let i = 29; i >= 0; i--) {
-      const d = new Date(today.getTime() - 86400000 * i);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const key = shiftDateKey(todayKey, -i);
       last30Days.push({
         date: key,
         active: allActiveDays.has(key),

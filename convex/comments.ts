@@ -4,6 +4,7 @@ import {
   requireCourseContentAccess,
   requireLessonCourseAccess,
 } from "./lib/authGuard";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 
 // שליפת תגובות לשיעור (כולל פרטי משתמש)
 export const listByLesson = query({
@@ -23,7 +24,7 @@ export const listByLesson = query({
         const user = await ctx.db.get(comment.userId);
         return {
           ...comment,
-          userName: user?.name ?? user?.email ?? "משתמש",
+          userName: safePublicDisplayName(user?.name, "משתמש"),
           userImage: user?.imageUrl ?? null,
         };
       })

@@ -1,5 +1,6 @@
 import { query } from "./_generated/server";
 import { requireAdmin } from "./lib/authGuard";
+import { getIsraelDateKey } from "./lib/israelDate";
 
 // ─── Overview Stats ────────────────────────────────────────────────────────────
 
@@ -97,13 +98,13 @@ export const getUserGrowth = query({
     const dailyCounts: Record<string, number> = {};
     for (let i = 29; i >= 0; i--) {
       const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
-      const key = date.toISOString().split("T")[0];
+      const key = getIsraelDateKey(date);
       if (key) dailyCounts[key] = 0;
     }
 
     for (const user of users) {
       if (user.createdAt > thirtyDaysAgo) {
-        const date = new Date(user.createdAt).toISOString().split("T")[0];
+        const date = getIsraelDateKey(user.createdAt);
         if (date && dailyCounts[date] !== undefined) {
           dailyCounts[date]++;
         }
@@ -280,7 +281,7 @@ export const getEngagementMetrics = query({
       );
 
       dailyActive.push({
-        date: dayStart.toISOString().split("T")[0] ?? "",
+        date: getIsraelDateKey(dayStart),
         count: activeUserIds.size,
       });
     }
@@ -421,7 +422,7 @@ export const getTopStudents = query({
                 p.lastWatchedAt > thirtyDaysAgo
             )
             .map((p) =>
-              new Date(p.lastWatchedAt).toISOString().split("T")[0]
+              getIsraelDateKey(p.lastWatchedAt)
             )
         ).size;
 

@@ -78,18 +78,43 @@ export function useWatchTime(lessonId: Id<"lessons">, courseId: Id<"courses">) {
     latestProgressRef.current = percent;
   }, []);
 
-  // Cleanup on unmount
+  // Flush elapsed watch time on tab hide, pagehide, or unmount so progress is never lost
   useEffect(() => {
+    const flushElapsed = (stopClock: boolean) => {
+      if (lastTickRef.current !== null) {
+        const now = Date.now();
+        const elapsed = Math.round((now - lastTickRef.current) / 1000);
+        if (elapsed > 0) {
+          accumulatedSecondsRef.current += elapsed;
+        }
+        lastTickRef.current = stopClock ? null : now;
+      }
+      if (accumulatedSecondsRef.current > 0) {
+        void flush();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        flushElapsed(false);
+      }
+    };
+
+    const handlePageHide = () => {
+      flushElapsed(true);
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", handlePageHide);
+
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pagehide", handlePageHide);
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
       }
-      // Final flush with remaining seconds
-      if (accumulatedSecondsRef.current > 0) {
-        // Fire-and-forget on unmount
-        flush();
-      }
+      flushElapsed(true);
     };
   }, [flush]);
 

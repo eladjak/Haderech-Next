@@ -1,6 +1,7 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import { requireCourseContentAccess } from "./lib/authGuard";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 
 // Course reviews may still be used inside the entitled course experience, but
 // they are not public marketing proof until completion, provenance and explicit
@@ -30,7 +31,7 @@ export const getCourseReviews = query({
         const user = await ctx.db.get(review.userId);
         return {
           ...review,
-          userName: user?.name ?? user?.email ?? "משתמש",
+          userName: safePublicDisplayName(user?.name, "משתמש"),
           userImage: user?.imageUrl ?? null,
         };
       })
@@ -73,7 +74,7 @@ export const getReviewsByCourse = query({
         const user = await ctx.db.get(review.userId);
         return {
           ...review,
-          userName: user?.name ?? user?.email ?? "משתמש",
+          userName: safePublicDisplayName(user?.name, "משתמש"),
           userImage: user?.imageUrl ?? null,
         };
       })
@@ -205,7 +206,7 @@ export const getFeaturedTestimonials = query({
         const course = await ctx.db.get(review.courseId);
         return {
           ...review,
-          userName: user?.name ?? user?.email ?? "משתמש",
+          userName: safePublicDisplayName(user?.name, "משתמש"),
           userImage: user?.imageUrl ?? null,
           courseTitle: course?.title ?? "",
           courseId: review.courseId,
@@ -345,15 +346,8 @@ export const submitReview = mutation({
     if (trimmedContent.length > 2000)
       throw new Error("Content too long (max 2000 characters)");
 
-    // Check enrollment
-    const enrollment = await ctx.db
-      .query("enrollments")
-      .withIndex("by_user_course", (q) =>
-        q.eq("userId", user._id).eq("courseId", args.courseId)
-      )
-      .unique();
-    if (!enrollment)
-      throw new Error("You must be enrolled in the course to review it");
+    // Require verified course content access (not just self-enrollment)
+    await requireCourseContentAccess(ctx, args.courseId);
 
     const now = Date.now();
 
@@ -423,14 +417,7 @@ export const createReview = mutation({
     if (trimmedContent.length > 2000)
       throw new Error("Content too long (max 2000 characters)");
 
-    const enrollment = await ctx.db
-      .query("enrollments")
-      .withIndex("by_user_course", (q) =>
-        q.eq("userId", user._id).eq("courseId", args.courseId)
-      )
-      .unique();
-    if (!enrollment)
-      throw new Error("You must be enrolled in the course to review it");
+    await requireCourseContentAccess(ctx, args.courseId);
 
     const now = Date.now();
 

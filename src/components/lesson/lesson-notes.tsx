@@ -23,29 +23,61 @@ export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
   const [saving, setSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<number | null>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingNoteRef = useRef<{
+    lessonId: Id<"lessons">;
+    courseId: Id<"courses">;
+    content: string;
+  } | null>(null);
+  const saveNoteRef = useRef(saveNote);
+  saveNoteRef.current = saveNote;
   const panelId = useId();
   const notesLabelId = useId();
   const content = draft ?? existingNote?.content ?? "";
 
-  // Cancel a pending autosave when navigating away from the lesson.
-  useEffect(() => {
-    return () => {
-      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    };
+  const flushPendingNote = useCallback(() => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+    const pending = pendingNoteRef.current;
+    if (!pending) return;
+    pendingNoteRef.current = null;
+    if (!pending.content.trim()) return;
+    void saveNoteRef.current(pending);
   }, []);
+
+  // Flush any pending unsaved note when switching lessons, hiding the page, or unmounting.
+  useEffect(() => {
+    setDraft(null);
+    setLastSaved(null);
+
+    const handlePageHide = () => flushPendingNote();
+    window.addEventListener("pagehide", handlePageHide);
+    return () => {
+      window.removeEventListener("pagehide", handlePageHide);
+      flushPendingNote();
+    };
+  }, [lessonId, courseId, flushPendingNote]);
 
   // Auto-save after 2 seconds of inactivity
   const triggerAutoSave = useCallback(
     (newContent: string) => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      pendingNoteRef.current = newContent.trim()
+        ? { lessonId, courseId, content: newContent }
+        : null;
 
       saveTimerRef.current = setTimeout(async () => {
         saveTimerRef.current = null;
-        if (!newContent.trim()) return;
+        const pending = pendingNoteRef.current;
+        if (!pending || !pending.content.trim()) return;
+        pendingNoteRef.current = null;
         setSaving(true);
         try {
-          await saveNote({ lessonId, courseId, content: newContent });
+          await saveNote(pending);
           setLastSaved(Date.now());
+        } catch {
+          pendingNoteRef.current = pending;
         } finally {
           setSaving(false);
         }
@@ -68,6 +100,7 @@ export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
       saveTimerRef.current = null;
     }
     if (!content.trim()) return;
+    pendingNoteRef.current = null;
     setSaving(true);
     try {
       await saveNote({ lessonId, courseId, content });

@@ -1,6 +1,7 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import { requireAdmin } from "./lib/authGuard";
+import { computeCourseCompletion } from "./lib/courseProgressPolicy";
 
 // שליפת כל הקורסים (כולל לא מפורסמים) - לשימוש admin
 export const listAllCourses = query({
@@ -143,11 +144,36 @@ export const listStudents = query({
             ? Math.max(...progressEntries.map((p) => p.lastWatchedAt))
             : student.createdAt;
 
+        const enrolledCourses = (
+          await Promise.all(
+            enrollments.map(async (enrollment) => {
+              const course = await ctx.db.get(enrollment.courseId);
+              if (!course) return null;
+              const lessons = await ctx.db
+                .query("lessons")
+                .withIndex("by_course", (q) => q.eq("courseId", course._id))
+                .collect();
+              const courseProgress = progressEntries.filter(
+                (entry) => entry.courseId === course._id
+              );
+              const { percent } = computeCourseCompletion(lessons, courseProgress);
+              return {
+                courseId: course._id,
+                title: course.title,
+                progress: percent,
+                enrolledAt: enrollment.enrolledAt,
+                completed: percent >= 100,
+              };
+            })
+          )
+        ).filter((item): item is NonNullable<typeof item> => item !== null);
+
         return {
           ...student,
           coursesEnrolled: enrollments.length,
           averageProgress: totalProgress,
           lastActive,
+          enrolledCourses,
         };
       })
     );
