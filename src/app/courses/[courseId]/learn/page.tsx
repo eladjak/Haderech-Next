@@ -439,6 +439,7 @@ function LearnContent() {
                   videoUrl={activeLesson.videoUrl}
                   lessonId={activeLessonId}
                   courseId={courseId}
+                  userId={convexUser?._id ?? null}
                   initialProgress={lessonProgress?.progressPercent}
                   onComplete={handleMarkComplete}
                 />

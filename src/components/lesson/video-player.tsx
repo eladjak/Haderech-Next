@@ -19,6 +19,7 @@ interface VideoPlayerProps {
   onProgress?: (percent: number) => void;
   onComplete?: () => void;
   initialProgress?: number; // 0-100, resume position
+  userId?: Id<"users"> | null;
 }
 
 type PlaybackSpeed = 0.5 | 0.75 | 1 | 1.25 | 1.5 | 2;
@@ -46,6 +47,7 @@ export function VideoPlayer({
   onProgress,
   onComplete,
   initialProgress,
+  userId,
 }: VideoPlayerProps) {
   // Refs
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -78,7 +80,7 @@ export function VideoPlayer({
     startTracking,
     stopTracking,
     setProgress: setWatchTimeProgress,
-  } = useWatchTime(lessonId, courseId);
+  } = useWatchTime(lessonId, courseId, userId);
 
   // ---- Controls visibility ----
 
@@ -158,6 +160,37 @@ export function VideoPlayer({
     }
   }, [isSeeking, setWatchTimeProgress, onProgress, onComplete]);
 
+  const applyResumeSeek = useCallback(
+    (video: HTMLVideoElement | null) => {
+      if (
+        !video ||
+        !initialProgress ||
+        initialProgress <= 0 ||
+        initialProgress >= 95 ||
+        hasResumedRef.current ||
+        !Number.isFinite(video.duration) ||
+        video.duration <= 0
+      ) {
+        return;
+      }
+      const resumeTime = (initialProgress / 100) * video.duration;
+      video.currentTime = resumeTime;
+      setCurrentTime(resumeTime);
+      hasResumedRef.current = true;
+      setShowResumeBanner(false);
+    },
+    [initialProgress]
+  );
+
+  useEffect(() => {
+    hasResumedRef.current = false;
+    completedRef.current = false;
+  }, [lessonId, videoUrl]);
+
+  useEffect(() => {
+    applyResumeSeek(videoRef.current);
+  }, [applyResumeSeek, duration]);
+
   const handleLoadedMetadata = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -166,19 +199,8 @@ export function VideoPlayer({
     setHasError(false);
 
     // Resume from initial progress
-    if (
-      initialProgress &&
-      initialProgress > 0 &&
-      initialProgress < 95 &&
-      !hasResumedRef.current &&
-      video.duration > 0
-    ) {
-      const resumeTime = (initialProgress / 100) * video.duration;
-      video.currentTime = resumeTime;
-      hasResumedRef.current = true;
-      setShowResumeBanner(false);
-    }
-  }, [initialProgress]);
+    applyResumeSeek(video);
+  }, [applyResumeSeek]);
 
   const handleProgress = useCallback(() => {
     const video = videoRef.current;

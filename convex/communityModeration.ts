@@ -2,6 +2,7 @@ import { mutation, query, type MutationCtx } from "./_generated/server";
 import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import { requireCommunityAccess } from "./lib/communityAccessGuard";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 import {
   appealError,
   blockTargetError,
@@ -211,7 +212,7 @@ export const listMyBlocks = query({
         const blockedUser = await ctx.db.get(block.blockedUserId);
         return {
           blockedUserId: block.blockedUserId,
-          displayName: blockedUser?.name ?? "משתמש/ת בקהילה",
+          displayName: safePublicDisplayName(blockedUser?.name, "משתמש/ת בקהילה"),
           blockedAt: block.createdAt,
         };
       }),

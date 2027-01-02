@@ -1,6 +1,6 @@
 import { query } from "./_generated/server";
 import { requireAdmin } from "./lib/authGuard";
-import { getIsraelDateKey } from "./lib/israelDate";
+import { getIsraelDateKey, shiftDateKey } from "./lib/israelDate";
 
 // ─── Overview Stats ────────────────────────────────────────────────────────────
 
@@ -261,28 +261,25 @@ export const getEngagementMetrics = query({
 
     const allProgress = await ctx.db.query("progress").collect();
 
-    // Daily active users (7 days)
+    // Daily active users (7 days, bucketed by Asia/Jerusalem calendar day)
+    const usersByIsraelDate = new Map<string, Set<string>>();
+    for (const p of allProgress) {
+      const dateKey = getIsraelDateKey(p.lastWatchedAt);
+      let users = usersByIsraelDate.get(dateKey);
+      if (!users) {
+        users = new Set<string>();
+        usersByIsraelDate.set(dateKey, users);
+      }
+      users.add(p.userId as string);
+    }
+
+    const todayIsraelKey = getIsraelDateKey(Date.now());
     const dailyActive: { date: string; count: number }[] = [];
     for (let i = 6; i >= 0; i--) {
-      const dayStart = new Date();
-      dayStart.setDate(dayStart.getDate() - i);
-      dayStart.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart);
-      dayEnd.setHours(23, 59, 59, 999);
-
-      const activeUserIds = new Set(
-        allProgress
-          .filter(
-            (p) =>
-              p.lastWatchedAt >= dayStart.getTime() &&
-              p.lastWatchedAt <= dayEnd.getTime()
-          )
-          .map((p) => p.userId as string)
-      );
-
+      const date = shiftDateKey(todayIsraelKey, -i);
       dailyActive.push({
-        date: getIsraelDateKey(dayStart),
-        count: activeUserIds.size,
+        date,
+        count: usersByIsraelDate.get(date)?.size ?? 0,
       });
     }
 

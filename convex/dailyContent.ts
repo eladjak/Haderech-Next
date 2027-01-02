@@ -11,6 +11,14 @@ function getDayOfYear(date: Date): number {
   return getIsraelDayOfYear(date);
 }
 
+function daysInYear(year: number): number {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+}
+
+function absoluteDayNumber(year: number, dayOfYear: number): number {
+  return Math.floor(Date.UTC(year, 0, dayOfYear) / 86_400_000);
+}
+
 /** Structured daily content object returned by queries */
 interface DailySet {
   dayOfYear: number;
@@ -99,13 +107,14 @@ export const getContentHistory = query({
   handler: async (ctx) => {
     const today = new Date();
     const todayDoy = getDayOfYear(today);
+    const todayYear = getIsraelDateParts(today).year;
     const results: DailySet[] = [];
 
     for (let i = 0; i < 7; i++) {
       let doy = todayDoy - i;
       if (doy <= 0) {
         // Daily editorial entries repeat by day-of-year.
-        doy = 365 + doy;
+        doy = daysInYear(todayYear - 1) + doy;
       }
 
       const entries = await ctx.db
@@ -185,7 +194,7 @@ export const getWeeklyChallengeStatus = query({
       let y = year;
       if (doy <= 0) {
         y = year - 1;
-        doy = 365 + doy;
+        doy = daysInYear(y) + doy;
       }
 
       const completion = await ctx.db
@@ -228,7 +237,7 @@ export const getChallengeStreak = query({
 
     const today = new Date();
     const todayDoy = getDayOfYear(today);
-    const todayYear = today.getFullYear();
+    const todayYear = getIsraelDateParts(today).year;
 
     // Calculate current streak
     let currentStreak = 0;
@@ -242,7 +251,7 @@ export const getChallengeStreak = query({
         checkDoy--;
         if (checkDoy <= 0) {
           checkYear--;
-          checkDoy = 365;
+          checkDoy = daysInYear(checkYear);
         }
       } else {
         break;
@@ -256,8 +265,8 @@ export const getChallengeStreak = query({
       const prev = sorted[i - 1];
       const curr = sorted[i];
       if (!prev || !curr) continue;
-      const prevAbsolute = prev.year * 365 + prev.doy;
-      const currAbsolute = curr.year * 365 + curr.doy;
+      const prevAbsolute = absoluteDayNumber(prev.year, prev.doy);
+      const currAbsolute = absoluteDayNumber(curr.year, curr.doy);
       if (prevAbsolute - currAbsolute === 1) {
         streak++;
       } else {

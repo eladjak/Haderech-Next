@@ -295,6 +295,7 @@ export default function LessonPage() {
                   videoUrl={lesson.videoUrl}
                   lessonId={lessonId}
                   courseId={courseId}
+                  userId={convexUser?._id ?? null}
                   initialProgress={authLessonProgress?.progressPercent}
                   onComplete={handleMarkComplete}
                 />

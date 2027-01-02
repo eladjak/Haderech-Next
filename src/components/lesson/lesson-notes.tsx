@@ -11,6 +11,72 @@ interface LessonNotesProps {
   userId: Id<"users"> | null;
 }
 
+interface PendingNote {
+  userId: Id<"users">;
+  lessonId: Id<"lessons">;
+  courseId: Id<"courses">;
+  content: string;
+  revision: number;
+}
+
+interface StoredUnsentNote {
+  lessonId: Id<"lessons">;
+  courseId: Id<"courses">;
+  content: string;
+}
+
+function noteStorageKey(userId: Id<"users">, lessonId: Id<"lessons">): string {
+  return `haderech:unsent-note:${userId}:${lessonId}`;
+}
+
+function readUnsentNote(key: string): StoredUnsentNote | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredUnsentNote>;
+    if (
+      typeof parsed.content === "string" &&
+      typeof parsed.lessonId === "string" &&
+      typeof parsed.courseId === "string"
+    ) {
+      return {
+        lessonId: parsed.lessonId as Id<"lessons">,
+        courseId: parsed.courseId as Id<"courses">,
+        content: parsed.content,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeUnsentNote(key: string, note: StoredUnsentNote): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(note));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+function removeUnsentNote(key: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function removeUnsentNoteIfMatching(key: string, content: string): void {
+  const existing = readUnsentNote(key);
+  if (existing && existing.content === content) {
+    removeUnsentNote(key);
+  }
+}
+
 export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
   const existingNote = useQuery(
     api.notes.getForLesson,
@@ -23,16 +89,72 @@ export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
   const [saving, setSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<number | null>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pendingNoteRef = useRef<{
-    lessonId: Id<"lessons">;
-    courseId: Id<"courses">;
-    content: string;
-  } | null>(null);
+  const revisionRef = useRef(0);
+  const pendingNoteRef = useRef<PendingNote | null>(null);
+  const currentContextRef = useRef({ userId, lessonId });
+  currentContextRef.current = { userId, lessonId };
   const saveNoteRef = useRef(saveNote);
   saveNoteRef.current = saveNote;
   const panelId = useId();
   const notesLabelId = useId();
   const content = draft ?? existingNote?.content ?? "";
+
+  const sendPendingNote = useCallback(
+    async (pending: PendingNote, trackSaving: boolean) => {
+      if (!pending.content.trim()) return;
+      const key = noteStorageKey(pending.userId, pending.lessonId);
+      // Keep an unsent copy on the device before sending; clear only after server confirms.
+      if (revisionRef.current === pending.revision) {
+        writeUnsentNote(key, {
+          lessonId: pending.lessonId,
+          courseId: pending.courseId,
+          content: pending.content,
+        });
+      }
+      if (trackSaving) setSaving(true);
+      try {
+        await saveNoteRef.current({
+          lessonId: pending.lessonId,
+          courseId: pending.courseId,
+          content: pending.content,
+        });
+        removeUnsentNoteIfMatching(key, pending.content);
+        if (
+          pendingNoteRef.current?.revision === pending.revision &&
+          pendingNoteRef.current?.lessonId === pending.lessonId &&
+          pendingNoteRef.current?.userId === pending.userId
+        ) {
+          pendingNoteRef.current = null;
+        }
+        if (
+          trackSaving &&
+          currentContextRef.current.lessonId === pending.lessonId &&
+          currentContextRef.current.userId === pending.userId
+        ) {
+          setLastSaved(Date.now());
+        }
+      } catch {
+        // Never let an older failed save overwrite a newer pending draft in memory or storage.
+        if (
+          pendingNoteRef.current === null &&
+          revisionRef.current === pending.revision &&
+          currentContextRef.current.lessonId === pending.lessonId &&
+          currentContextRef.current.userId === pending.userId
+        ) {
+          pendingNoteRef.current = pending;
+        }
+      } finally {
+        if (
+          trackSaving &&
+          currentContextRef.current.lessonId === pending.lessonId &&
+          currentContextRef.current.userId === pending.userId
+        ) {
+          setSaving(false);
+        }
+      }
+    },
+    []
+  );
 
   const flushPendingNote = useCallback(() => {
     if (saveTimerRef.current) {
@@ -43,13 +165,34 @@ export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
     if (!pending) return;
     pendingNoteRef.current = null;
     if (!pending.content.trim()) return;
-    void saveNoteRef.current(pending);
-  }, []);
+    void sendPendingNote(pending, false);
+  }, [sendPendingNote]);
 
-  // Flush any pending unsaved note when switching lessons, hiding the page, or unmounting.
+  // Restore any unsent note from localStorage on opening, and flush on lesson switch/pagehide/unmount.
   useEffect(() => {
-    setDraft(null);
     setLastSaved(null);
+
+    if (userId) {
+      const key = noteStorageKey(userId, lessonId);
+      const unsent = readUnsentNote(key);
+      if (unsent && unsent.content.trim()) {
+        setDraft(unsent.content);
+        const revision = ++revisionRef.current;
+        const restored: PendingNote = {
+          userId,
+          lessonId,
+          courseId: unsent.courseId || courseId,
+          content: unsent.content,
+          revision,
+        };
+        pendingNoteRef.current = null;
+        void sendPendingNote(restored, true);
+      } else {
+        setDraft(null);
+      }
+    } else {
+      setDraft(null);
+    }
 
     const handlePageHide = () => flushPendingNote();
     window.addEventListener("pagehide", handlePageHide);
@@ -57,33 +200,41 @@ export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
       window.removeEventListener("pagehide", handlePageHide);
       flushPendingNote();
     };
-  }, [lessonId, courseId, flushPendingNote]);
+  }, [userId, lessonId, courseId, flushPendingNote, sendPendingNote]);
 
   // Auto-save after 2 seconds of inactivity
   const triggerAutoSave = useCallback(
     (newContent: string) => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-      pendingNoteRef.current = newContent.trim()
-        ? { lessonId, courseId, content: newContent }
-        : null;
+      const revision = ++revisionRef.current;
 
-      saveTimerRef.current = setTimeout(async () => {
-        saveTimerRef.current = null;
-        const pending = pendingNoteRef.current;
-        if (!pending || !pending.content.trim()) return;
+      if (userId && newContent.trim()) {
+        const key = noteStorageKey(userId, lessonId);
+        const pending: PendingNote = {
+          userId,
+          lessonId,
+          courseId,
+          content: newContent,
+          revision,
+        };
+        writeUnsentNote(key, { lessonId, courseId, content: newContent });
+        pendingNoteRef.current = pending;
+
+        saveTimerRef.current = setTimeout(() => {
+          saveTimerRef.current = null;
+          const currentPending = pendingNoteRef.current;
+          if (!currentPending || currentPending.revision !== revision) return;
+          pendingNoteRef.current = null;
+          void sendPendingNote(currentPending, true);
+        }, 2000);
+      } else {
         pendingNoteRef.current = null;
-        setSaving(true);
-        try {
-          await saveNote(pending);
-          setLastSaved(Date.now());
-        } catch {
-          pendingNoteRef.current = pending;
-        } finally {
-          setSaving(false);
+        if (userId) {
+          removeUnsentNote(noteStorageKey(userId, lessonId));
         }
-      }, 2000);
+      }
     },
-    [saveNote, lessonId, courseId]
+    [userId, lessonId, courseId, sendPendingNote]
   );
 
   const handleChange = useCallback(
@@ -99,16 +250,18 @@ export function LessonNotes({ lessonId, courseId, userId }: LessonNotesProps) {
       clearTimeout(saveTimerRef.current);
       saveTimerRef.current = null;
     }
-    if (!content.trim()) return;
+    if (!userId || !content.trim()) return;
+    const revision = ++revisionRef.current;
+    const pending: PendingNote = {
+      userId,
+      lessonId,
+      courseId,
+      content,
+      revision,
+    };
     pendingNoteRef.current = null;
-    setSaving(true);
-    try {
-      await saveNote({ lessonId, courseId, content });
-      setLastSaved(Date.now());
-    } finally {
-      setSaving(false);
-    }
-  }, [content, saveNote, lessonId, courseId]);
+    await sendPendingNote(pending, true);
+  }, [userId, content, lessonId, courseId, sendPendingNote]);
 
   if (!userId) return null;
 

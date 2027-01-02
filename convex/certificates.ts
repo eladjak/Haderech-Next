@@ -162,11 +162,6 @@ export const issue = mutation({
       .withIndex("by_course", (q) => q.eq("courseId", args.courseId))
       .collect();
 
-    const publishedLessons = lessons.filter((l) => l.published);
-    if (publishedLessons.length === 0) {
-      throw new Error("Course has no lessons");
-    }
-
     const progressEntries = await ctx.db
       .query("progress")
       .withIndex("by_user_course", (q) =>
@@ -174,10 +169,11 @@ export const issue = mutation({
       )
       .collect();
 
-    const completedCount = progressEntries.filter((p) => p.completed).length;
-    const completionPercent = Math.round(
-      (completedCount / publishedLessons.length) * 100
-    );
+    const { totalLessons, percent: completionPercent } =
+      computeCourseCompletion(lessons, progressEntries);
+    if (totalLessons === 0) {
+      throw new Error("Course has no lessons");
+    }
 
     if (completionPercent < 80) {
       throw new Error(
