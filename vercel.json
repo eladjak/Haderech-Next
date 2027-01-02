@@ -3,7 +3,7 @@
   "framework": "nextjs",
   "regions": ["fra1"],
   "buildCommand": "next build",
-  "installCommand": "npm install",
+  "installCommand": "npm ci",
   "headers": [
     {
       "source": "/(.*)",
