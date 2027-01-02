@@ -68,7 +68,7 @@ export function Header() {
           : "border-border/60 bg-background/85"
       } glass`}
     >
-      <div className="container mx-auto flex h-16 items-center justify-between gap-2 px-4">
+      <div className="container mx-auto flex min-h-16 flex-wrap items-center justify-between gap-2 px-4 py-2">
         {/* Canonical Omanut HaKesher Logo + HaDerech wordmark */}
         <Link
           href="/"

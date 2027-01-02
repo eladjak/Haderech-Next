@@ -8,6 +8,7 @@ export function cn(...inputs: ClassValue[]) {
 // Format date to Hebrew
 export function formatDateHebrew(timestamp: number): string {
   return new Date(timestamp).toLocaleDateString("he-IL", {
+    timeZone: "Asia/Jerusalem",
     year: "numeric",
     month: "long",
     day: "numeric",

@@ -2,15 +2,21 @@ import { query, mutation, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 import { requireAdmin } from "./lib/authGuard";
 import { assertSeedAllowed } from "./lib/seedGuard";
+import { getIsraelDateParts, getIsraelDayOfYear } from "./lib/israelDate";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-/** Returns day-of-year for a given Date (1–365/366) */
+/** Returns day-of-year for a given Date (1–365/366) in Asia/Jerusalem */
 function getDayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - start.getTime();
-  const oneDay = 1000 * 60 * 60 * 24;
-  return Math.floor(diff / oneDay);
+  return getIsraelDayOfYear(date);
+}
+
+function daysInYear(year: number): number {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+}
+
+function absoluteDayNumber(year: number, dayOfYear: number): number {
+  return Math.floor(Date.UTC(year, 0, dayOfYear) / 86_400_000);
 }
 
 /** Structured daily content object returned by queries */
@@ -29,7 +35,7 @@ export const getTodayContent = query({
   handler: async (ctx) => {
     const today = new Date();
     const dayOfYear = getDayOfYear(today);
-    const year = today.getFullYear();
+    const year = getIsraelDateParts(today).year;
 
     // Get all entries for today's day
     let entries = await ctx.db
@@ -101,13 +107,14 @@ export const getContentHistory = query({
   handler: async (ctx) => {
     const today = new Date();
     const todayDoy = getDayOfYear(today);
+    const todayYear = getIsraelDateParts(today).year;
     const results: DailySet[] = [];
 
     for (let i = 0; i < 7; i++) {
       let doy = todayDoy - i;
       if (doy <= 0) {
         // Daily editorial entries repeat by day-of-year.
-        doy = 365 + doy;
+        doy = daysInYear(todayYear - 1) + doy;
       }
 
       const entries = await ctx.db
@@ -156,7 +163,7 @@ export const getTodayChallengeStatus = query({
 
     const today = new Date();
     const dayOfYear = getDayOfYear(today);
-    const year = today.getFullYear();
+    const year = getIsraelDateParts(today).year;
 
     const completion = await ctx.db
       .query("dailyChallengeCompletions")
@@ -178,7 +185,7 @@ export const getWeeklyChallengeStatus = query({
 
     const today = new Date();
     const todayDoy = getDayOfYear(today);
-    const year = today.getFullYear();
+    const year = getIsraelDateParts(today).year;
 
     const results: Array<{ dayOfYear: number; year: number; completed: boolean }> = [];
 
@@ -187,7 +194,7 @@ export const getWeeklyChallengeStatus = query({
       let y = year;
       if (doy <= 0) {
         y = year - 1;
-        doy = 365 + doy;
+        doy = daysInYear(y) + doy;
       }
 
       const completion = await ctx.db
@@ -230,7 +237,7 @@ export const getChallengeStreak = query({
 
     const today = new Date();
     const todayDoy = getDayOfYear(today);
-    const todayYear = today.getFullYear();
+    const todayYear = getIsraelDateParts(today).year;
 
     // Calculate current streak
     let currentStreak = 0;
@@ -244,7 +251,7 @@ export const getChallengeStreak = query({
         checkDoy--;
         if (checkDoy <= 0) {
           checkYear--;
-          checkDoy = 365;
+          checkDoy = daysInYear(checkYear);
         }
       } else {
         break;
@@ -258,8 +265,8 @@ export const getChallengeStreak = query({
       const prev = sorted[i - 1];
       const curr = sorted[i];
       if (!prev || !curr) continue;
-      const prevAbsolute = prev.year * 365 + prev.doy;
-      const currAbsolute = curr.year * 365 + curr.doy;
+      const prevAbsolute = absoluteDayNumber(prev.year, prev.doy);
+      const currAbsolute = absoluteDayNumber(curr.year, curr.doy);
       if (prevAbsolute - currAbsolute === 1) {
         streak++;
       } else {

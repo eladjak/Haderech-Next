@@ -156,10 +156,24 @@ export type StoredCertificate = {
 };
 
 /** Public verification/share projection: internal relationship IDs stay private. */
+/**
+ * Learner/public display name helper: never expose a raw email address
+ * (whether from a missing display name or a legacy stored value) to peers or
+ * public pages.
+ */
+export function safePublicDisplayName(
+  name: string | null | undefined,
+  fallback = "משתמש"
+): string {
+  const trimmed = name?.trim();
+  if (!trimmed || trimmed.includes("@")) return fallback;
+  return trimmed;
+}
+
 export function toPublicCertificate<T extends StoredCertificate>(certificate: T) {
   return {
     _id: certificate._id,
-    userName: certificate.userName,
+    userName: safePublicDisplayName(certificate.userName, "בוגר הקורס"),
     courseName: certificate.courseName,
     completionPercent: certificate.completionPercent,
     issuedAt: certificate.issuedAt,

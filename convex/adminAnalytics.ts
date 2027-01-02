@@ -1,5 +1,6 @@
 import { query } from "./_generated/server";
 import { requireAdmin } from "./lib/authGuard";
+import { getIsraelDateKey, shiftDateKey } from "./lib/israelDate";
 
 // ─── Overview Stats ────────────────────────────────────────────────────────────
 
@@ -97,13 +98,13 @@ export const getUserGrowth = query({
     const dailyCounts: Record<string, number> = {};
     for (let i = 29; i >= 0; i--) {
       const date = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
-      const key = date.toISOString().split("T")[0];
+      const key = getIsraelDateKey(date);
       if (key) dailyCounts[key] = 0;
     }
 
     for (const user of users) {
       if (user.createdAt > thirtyDaysAgo) {
-        const date = new Date(user.createdAt).toISOString().split("T")[0];
+        const date = getIsraelDateKey(user.createdAt);
         if (date && dailyCounts[date] !== undefined) {
           dailyCounts[date]++;
         }
@@ -260,28 +261,25 @@ export const getEngagementMetrics = query({
 
     const allProgress = await ctx.db.query("progress").collect();
 
-    // Daily active users (7 days)
+    // Daily active users (7 days, bucketed by Asia/Jerusalem calendar day)
+    const usersByIsraelDate = new Map<string, Set<string>>();
+    for (const p of allProgress) {
+      const dateKey = getIsraelDateKey(p.lastWatchedAt);
+      let users = usersByIsraelDate.get(dateKey);
+      if (!users) {
+        users = new Set<string>();
+        usersByIsraelDate.set(dateKey, users);
+      }
+      users.add(p.userId as string);
+    }
+
+    const todayIsraelKey = getIsraelDateKey(Date.now());
     const dailyActive: { date: string; count: number }[] = [];
     for (let i = 6; i >= 0; i--) {
-      const dayStart = new Date();
-      dayStart.setDate(dayStart.getDate() - i);
-      dayStart.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart);
-      dayEnd.setHours(23, 59, 59, 999);
-
-      const activeUserIds = new Set(
-        allProgress
-          .filter(
-            (p) =>
-              p.lastWatchedAt >= dayStart.getTime() &&
-              p.lastWatchedAt <= dayEnd.getTime()
-          )
-          .map((p) => p.userId as string)
-      );
-
+      const date = shiftDateKey(todayIsraelKey, -i);
       dailyActive.push({
-        date: dayStart.toISOString().split("T")[0] ?? "",
-        count: activeUserIds.size,
+        date,
+        count: usersByIsraelDate.get(date)?.size ?? 0,
       });
     }
 
@@ -421,7 +419,7 @@ export const getTopStudents = query({
                 p.lastWatchedAt > thirtyDaysAgo
             )
             .map((p) =>
-              new Date(p.lastWatchedAt).toISOString().split("T")[0]
+              getIsraelDateKey(p.lastWatchedAt)
             )
         ).size;
 

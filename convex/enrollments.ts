@@ -44,21 +44,29 @@ export const listByUser = query({
   args: { userId: v.id("users") },
   handler: async (ctx, args) => {
     await requireSelfOrAdmin(ctx, args.userId);
+    const targetUser = await ctx.db.get(args.userId);
     const enrollments = await ctx.db
       .query("enrollments")
       .withIndex("by_user", (q) => q.eq("userId", args.userId))
       .collect();
+    const now = Date.now();
 
     const courses = await Promise.all(
       enrollments.map(async (enrollment) => {
         const course = await ctx.db.get(enrollment.courseId);
-        let hasContentAccess = false;
-        try {
-          await requireCourseContentAccess(ctx, enrollment.courseId);
-          hasContentAccess = true;
-        } catch {
-          // A saved/self-service enrollment is useful navigation metadata, but
-          // it must never be presented as a trusted content grant.
+        let hasContentAccess = targetUser?.role === "admin";
+        if (!hasContentAccess && targetUser) {
+          const entitlementRows = await ctx.db
+            .query("courseEntitlements")
+            .withIndex("by_user_course", (q) =>
+              q.eq("userId", args.userId).eq("courseId", enrollment.courseId)
+            )
+            .collect();
+          hasContentAccess = entitlementRows.some(
+            (entitlement) =>
+              entitlement.status === "active" &&
+              (entitlement.validUntil === undefined || entitlement.validUntil > now)
+          );
         }
         return course
           ? {

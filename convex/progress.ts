@@ -5,6 +5,7 @@ import {
   requireLessonCourseAccess,
   requireSelfOrAdmin,
 } from "./lib/authGuard";
+import { computeCourseCompletion } from "./lib/courseProgressPolicy";
 
 // ---- Watch-time & resume helpers (auth-based, no userId arg) ----
 
@@ -129,12 +130,10 @@ export const getCourseCompletion = query({
   handler: async (ctx, args) => {
     await requireSelfOrAdmin(ctx, args.userId);
     await requireCourseContentAccess(ctx, args.courseId);
-    const lessons = (await ctx.db
+    const lessons = await ctx.db
       .query("lessons")
       .withIndex("by_course", (q) => q.eq("courseId", args.courseId))
-      .collect()).filter((lesson) => lesson.completionAffectsProgress !== false);
-
-    if (lessons.length === 0) return 0;
+      .collect();
 
     const progress = await ctx.db
       .query("progress")
@@ -143,11 +142,7 @@ export const getCourseCompletion = query({
       )
       .collect();
 
-    const progressLessonIds = new Set(lessons.map((lesson) => lesson._id));
-    const completedCount = progress.filter(
-      (item) => item.completed && progressLessonIds.has(item.lessonId)
-    ).length;
-    return Math.round((completedCount / lessons.length) * 100);
+    return computeCourseCompletion(lessons, progress).percent;
   },
 });
 

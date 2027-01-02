@@ -3,6 +3,7 @@ import { v } from "convex/values";
 import type { Id } from "./_generated/dataModel";
 import { assertSeedAllowed } from "./lib/seedGuard";
 import { requireSelfOrAdmin, requireUser } from "./lib/authGuard";
+import { safePublicDisplayName } from "./lib/authorizationPolicy";
 import { averagePassedQuizScore } from "./lib/quizAssessmentPolicy";
 
 // ==========================================
@@ -633,7 +634,7 @@ export const getCertificateForSharing = query({
     const course = await ctx.db.get(certificate.courseId);
 
     return {
-      userName: certificate.userName,
+      userName: safePublicDisplayName(certificate.userName, "בוגר הקורס"),
       courseName: certificate.courseName,
       certificateNumber: certificate.certificateNumber,
       issuedAt: certificate.issuedAt,

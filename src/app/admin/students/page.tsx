@@ -6,138 +6,32 @@ import { api } from "@/../convex/_generated/api";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { Badge } from "@/components/ui/badge";
 
-// Mock students data - used when Convex backend is not connected
-const mockStudents = [
-  {
-    _id: "mock_student_1",
-    clerkId: "clerk_1",
-    email: "dana@example.com",
-    name: "דנה כהן",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 45,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 2,
-    coursesEnrolled: 2,
-    averageProgress: 85,
-    lastActive: Date.now() - 1000 * 60 * 30,
-  },
-  {
-    _id: "mock_student_2",
-    clerkId: "clerk_2",
-    email: "avi@example.com",
-    name: "אבי לוי",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 30,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 1,
-    coursesEnrolled: 3,
-    averageProgress: 92,
-    lastActive: Date.now() - 1000 * 60 * 60 * 2,
-  },
-  {
-    _id: "mock_student_3",
-    clerkId: "clerk_3",
-    email: "michal@example.com",
-    name: "מיכל ברק",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 20,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 3,
-    coursesEnrolled: 1,
-    averageProgress: 45,
-    lastActive: Date.now() - 1000 * 60 * 60 * 24,
-  },
-  {
-    _id: "mock_student_4",
-    clerkId: "clerk_4",
-    email: "yossi@example.com",
-    name: "יוסי אברהם",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 15,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 5,
-    coursesEnrolled: 2,
-    averageProgress: 67,
-    lastActive: Date.now() - 1000 * 60 * 60 * 48,
-  },
-  {
-    _id: "mock_student_5",
-    clerkId: "clerk_5",
-    email: "ronit@example.com",
-    name: "רונית שמש",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 60,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 1,
-    coursesEnrolled: 3,
-    averageProgress: 100,
-    lastActive: Date.now() - 1000 * 60 * 15,
-  },
-  {
-    _id: "mock_student_6",
-    clerkId: "clerk_6",
-    email: "ido@example.com",
-    name: "עידו פרץ",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 10,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 2,
-    coursesEnrolled: 1,
-    averageProgress: 23,
-    lastActive: Date.now() - 1000 * 60 * 60 * 72,
-  },
-  {
-    _id: "mock_student_7",
-    clerkId: "clerk_7",
-    email: "sara@example.com",
-    name: "שרה גולד",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 25,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 4,
-    coursesEnrolled: 2,
-    averageProgress: 56,
-    lastActive: Date.now() - 1000 * 60 * 60 * 6,
-  },
-  {
-    _id: "mock_student_8",
-    clerkId: "clerk_8",
-    email: "david@example.com",
-    name: "דוד חן",
-    imageUrl: undefined as string | undefined,
-    role: "student" as const,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 35,
-    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 1,
-    coursesEnrolled: 3,
-    averageProgress: 78,
-    lastActive: Date.now() - 1000 * 60 * 60,
-  },
-];
+interface StudentCourseSummary {
+  courseId: string;
+  title: string;
+  progress: number;
+  enrolledAt: number;
+  completed: boolean;
+}
 
-// Mock student courses for detail view
-const mockStudentCourses = [
-  {
-    title: "אומנות ההקשבה",
-    progress: 85,
-    enrolledAt: Date.now() - 1000 * 60 * 60 * 24 * 30,
-    completed: false,
-  },
-  {
-    title: "תקשורת זוגית מתקדמת",
-    progress: 100,
-    enrolledAt: Date.now() - 1000 * 60 * 60 * 24 * 45,
-    completed: true,
-  },
-  {
-    title: "מפתחות לאינטימיות",
-    progress: 42,
-    enrolledAt: Date.now() - 1000 * 60 * 60 * 24 * 10,
-    completed: false,
-  },
-];
+interface Student {
+  _id: string;
+  clerkId: string;
+  email: string;
+  name?: string;
+  imageUrl?: string;
+  role: "student" | "admin";
+  createdAt: number;
+  updatedAt: number;
+  coursesEnrolled: number;
+  averageProgress: number;
+  lastActive: number;
+  enrolledCourses?: StudentCourseSummary[];
+}
 
 function formatDate(timestamp: number): string {
   return new Intl.DateTimeFormat("he-IL", {
+    timeZone: "Asia/Jerusalem",
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -157,11 +51,10 @@ function formatRelativeTime(timestamp: number): string {
   return formatDate(timestamp);
 }
 
-type Student = (typeof mockStudents)[number];
-
 export default function AdminStudentsPage() {
   const convexStudents = useQuery(api.admin.listStudents);
-  const students = (convexStudents ?? mockStudents) as Student[];
+  const isLoading = convexStudents === undefined;
+  const students = (convexStudents ?? []) as Student[];
 
   const [search, setSearch] = useState("");
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
@@ -182,7 +75,7 @@ export default function AdminStudentsPage() {
           ניהול סטודנטים
         </h1>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          {students.length} סטודנטים רשומים
+          {isLoading ? "טוען נתוני סטודנטים..." : `${students.length} סטודנטים רשומים`}
         </p>
       </div>
 
@@ -236,7 +129,16 @@ export default function AdminStudentsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
-                {filteredStudents.length === 0 ? (
+                {isLoading ? (
+                  <tr>
+                    <td
+                      colSpan={4}
+                      className="px-5 py-12 text-center text-sm text-zinc-500 dark:text-zinc-400"
+                    >
+                      טוען רשימת סטודנטים...
+                    </td>
+                  </tr>
+                ) : filteredStudents.length === 0 ? (
                   <tr>
                     <td
                       colSpan={4}
@@ -259,7 +161,15 @@ export default function AdminStudentsPage() {
                       }`}
                     >
                       <td className="px-5 py-4">
-                        <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedStudent(student);
+                          }}
+                          aria-pressed={selectedStudent?._id === student._id}
+                          className="flex w-full items-center gap-3 rounded-lg text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500"
+                        >
                           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-200 text-sm font-medium text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300">
                             {(student.name ?? student.email)
                               .charAt(0)
@@ -276,7 +186,7 @@ export default function AdminStudentsPage() {
                               {student.email}
                             </p>
                           </div>
-                        </div>
+                        </button>
                       </td>
                       <td className="hidden px-5 py-4 sm:table-cell">
                         <span className="text-sm text-zinc-700 dark:text-zinc-300">
@@ -403,11 +313,14 @@ export default function AdminStudentsPage() {
                   קורסים רשומים
                 </h4>
                 <div className="space-y-3">
-                  {mockStudentCourses
-                    .slice(0, selectedStudent.coursesEnrolled)
-                    .map((course, index) => (
+                  {(selectedStudent.enrolledCourses ?? []).length === 0 ? (
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                      אין קורסים רשומים לסטודנט זה
+                    </p>
+                  ) : (
+                    (selectedStudent.enrolledCourses ?? []).map((course) => (
                       <div
-                        key={`${selectedStudent._id}-course-${index}`}
+                        key={`${selectedStudent._id}-${course.courseId}`}
                         className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-800/50"
                       >
                         <div className="mb-2 flex items-center justify-between">
@@ -425,7 +338,8 @@ export default function AdminStudentsPage() {
                           נרשם: {formatDate(course.enrolledAt)}
                         </p>
                       </div>
-                    ))}
+                    ))
+                  )}
                 </div>
               </div>
             </div>

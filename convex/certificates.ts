@@ -5,7 +5,8 @@ import {
   requireSelfOrAdmin,
   requireUser,
 } from "./lib/authGuard";
-import { toPublicCertificate } from "./lib/authorizationPolicy";
+import { safePublicDisplayName, toPublicCertificate } from "./lib/authorizationPolicy";
+import { computeCourseCompletion } from "./lib/courseProgressPolicy";
 
 // שליפת תעודה לפי ID (ציבורי - לשיתוף)
 export const getCertificate = query({
@@ -53,11 +54,6 @@ export const generateCertificate = mutation({
       .withIndex("by_course", (q) => q.eq("courseId", args.courseId))
       .collect();
 
-    const publishedLessons = lessons.filter((l) => l.published);
-    if (publishedLessons.length === 0) {
-      throw new Error("לקורס אין שיעורים");
-    }
-
     const progressEntries = await ctx.db
       .query("progress")
       .withIndex("by_user_course", (q) =>
@@ -65,10 +61,11 @@ export const generateCertificate = mutation({
       )
       .collect();
 
-    const completedCount = progressEntries.filter((p) => p.completed).length;
-    const completionPercent = Math.round(
-      (completedCount / publishedLessons.length) * 100
-    );
+    const { totalLessons, percent: completionPercent } =
+      computeCourseCompletion(lessons, progressEntries);
+    if (totalLessons === 0) {
+      throw new Error("לקורס אין שיעורים");
+    }
 
     if (completionPercent < 80) {
       throw new Error(
@@ -88,7 +85,7 @@ export const generateCertificate = mutation({
     return await ctx.db.insert("certificates", {
       userId: user._id,
       courseId: args.courseId,
-      userName: user.name ?? user.email,
+      userName: safePublicDisplayName(user.name, "בוגר הקורס"),
       courseName: course.title,
       completionPercent,
       issuedAt: now,
@@ -165,11 +162,6 @@ export const issue = mutation({
       .withIndex("by_course", (q) => q.eq("courseId", args.courseId))
       .collect();
 
-    const publishedLessons = lessons.filter((l) => l.published);
-    if (publishedLessons.length === 0) {
-      throw new Error("Course has no lessons");
-    }
-
     const progressEntries = await ctx.db
       .query("progress")
       .withIndex("by_user_course", (q) =>
@@ -177,10 +169,11 @@ export const issue = mutation({
       )
       .collect();
 
-    const completedCount = progressEntries.filter((p) => p.completed).length;
-    const completionPercent = Math.round(
-      (completedCount / publishedLessons.length) * 100
-    );
+    const { totalLessons, percent: completionPercent } =
+      computeCourseCompletion(lessons, progressEntries);
+    if (totalLessons === 0) {
+      throw new Error("Course has no lessons");
+    }
 
     if (completionPercent < 80) {
       throw new Error(
@@ -201,7 +194,7 @@ export const issue = mutation({
     return await ctx.db.insert("certificates", {
       userId: args.userId,
       courseId: args.courseId,
-      userName: user.name ?? user.email,
+      userName: safePublicDisplayName(user.name, "בוגר הקורס"),
       courseName: course.title,
       completionPercent,
       issuedAt: now,

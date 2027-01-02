@@ -35,6 +35,7 @@ export function TimeAgo({ timestamp, className }: TimeAgoProps) {
     <time
       dateTime={new Date(timestamp).toISOString()}
       title={new Date(timestamp).toLocaleDateString("he-IL", {
+        timeZone: "Asia/Jerusalem",
         year: "numeric",
         month: "long",
         day: "numeric",

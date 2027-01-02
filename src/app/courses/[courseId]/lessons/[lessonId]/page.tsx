@@ -216,9 +216,11 @@ export default function LessonPlayerPage() {
           {lesson.videoUrl ? (
             <div className="mb-8">
               <VideoPlayer
+                key={lessonId}
                 videoUrl={lesson.videoUrl}
                 lessonId={lessonId}
                 courseId={courseId}
+                userId={convexUser?._id ?? null}
                 initialProgress={lessonProgress?.progressPercent}
                 onComplete={handleMarkComplete}
               />

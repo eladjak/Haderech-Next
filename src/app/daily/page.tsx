@@ -6,18 +6,13 @@ import { useUser } from "@clerk/nextjs";
 import { api } from "@/../convex/_generated/api";
 import { Header } from "@/components/layout/header";
 import Link from "next/link";
+import { getIsraelDateParts, getIsraelDayOfYear, ISRAEL_TIMEZONE } from "@/../convex/lib/israelDate";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function getDayOfYear(date: Date): number {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - start.getTime();
-  const oneDay = 1000 * 60 * 60 * 24;
-  return Math.floor(diff / oneDay);
-}
-
 function formatHebrewDate(date: Date): string {
   return new Intl.DateTimeFormat("he-IL", {
+    timeZone: ISRAEL_TIMEZONE,
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -176,8 +171,8 @@ function DayDot({
 export default function DailyPage() {
   const { isSignedIn } = useUser();
   const today = new Date();
-  const todayDoy = getDayOfYear(today);
-  const todayYear = today.getFullYear();
+  const fallbackIsraelDoy = getIsraelDayOfYear(today);
+  const fallbackIsraelYear = getIsraelDateParts(today).year;
 
   const [confetti, setConfetti] = useState(false);
   const [selectedDay, setSelectedDay] = useState<{ dayOfYear: number; year: number } | null>(null);
@@ -187,6 +182,8 @@ export default function DailyPage() {
     api.dailyContent.getTodayChallengeStatus,
     isSignedIn ? {} : "skip"
   );
+  const todayDoy = todayContent?.dayOfYear ?? (challengeStatus?.dayOfYear || fallbackIsraelDoy);
+  const todayYear = todayContent?.year ?? challengeStatus?.year ?? fallbackIsraelYear;
   const weeklyChallengeStatus = useQuery(
     api.dailyContent.getWeeklyChallengeStatus,
     isSignedIn ? {} : "skip"
